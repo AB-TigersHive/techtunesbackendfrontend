@@ -1,8 +1,8 @@
-/* Arms overlay - Fixed paths */
+/* Arms overlay - base styles; JS will size/position */
 .pickbot-arm {
   position: absolute;
-  width: 90px;
-  height: 120px;
+  width: 65px;
+  height: 85px;
   background-size: contain;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -11,30 +11,17 @@
 }
 
 .pickbot-arm.left {
-  top: 52%;
-  left: -70px;
-  transform-origin: 70% 15%;
-  /* Use the correct path - these files are in root */
+  top: 45%;
+  left:22px;
+  transform-origin: 80% 18%;
   background-image: url("../Base Hands@4x - Left.png");
-  animation: waveLeft 2.2s ease-in-out infinite;
+  transform: translateY(-50%);
 }
 
 .pickbot-arm.right {
-  top: 50%;
-  right: -35px;
-  transform-origin: 30% 15%;
-  /* Use the correct path - these files are in root */
+  top: 45%;
+  right: -22px;
+  transform-origin: 20% 18%;
   background-image: url("../Base Hands@4x - Right.png");
-  animation: waveRight 2s ease-in-out infinite;
-}
-
-/* Keep your existing animations */
-@keyframes waveRight {
-  0%, 100% { transform: rotate(10deg); }
-  50% { transform: rotate(-8deg); }
-}
-
-@keyframes waveLeft {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(8deg); }
+  transform: translateY(-50%);
 }

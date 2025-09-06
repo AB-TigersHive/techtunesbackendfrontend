@@ -30,8 +30,10 @@
     /* ---- Layout ---- */
     .jukebox-stage {
       position: relative;         /* needed for absolute hitbox */
-      width: 100%;
-      height: 80vh;
+      width: 90%;
+      height: 85vh;
+      left: -15%;
+      right: 29%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -39,53 +41,20 @@
       z-index: 1;
     }
 
-    /* Enhanced title with simple glow */
-    .jukebox-title {
-      position: absolute;
-      top: 6vh;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 700;
-      text-align: center;
-      z-index: 3;
-      background: linear-gradient(45deg, var(--primary-purple), var(--accent-yellow));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-shadow: 2px 2px 4px rgba(0,0,0,.6);
-      transition: all 0.3s ease;
-    }
+    
+    
 
-    .jukebox-title:hover {
-      transform: translateX(-50%) scale(1.05);
-      filter: drop-shadow(0 0 20px rgba(212, 158, 251, 0.6));
-    }
-
-    .jukebox-wrap {
-      position: relative;         /* local context for hit areas */
-      width: min(92vw, 1200px);
-      z-index: 2;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .jukebox-wrap:hover {
-      transform: scale(1.02);
-      filter: drop-shadow(0 15px 30px rgba(212, 158, 251, 0.3));
-    }
+    
 
     .jukebox-image {
-      width: 100%;
+      width: 150%;
       height: auto;
       display: block;
       transition: all 0.3s ease;
       filter: drop-shadow(0 10px 20px rgba(0,0,0,.35));
     }
     
-    .jukebox-wrap:hover .jukebox-image {
-      filter: drop-shadow(0 15px 25px rgba(0,0,0,.6)) brightness(1.1);
-    }
+    
     
     .jukebox-wrap:active .jukebox-image,
     .jukebox-image.clicking {
@@ -112,6 +81,159 @@
       background: rgba(212, 158, 251, 0.1);
       box-shadow: inset 0 0 20px rgba(212, 158, 251, 0.2);
     }
+
+    /* --- Jukebox screen overlay for instruments and controls --- */
+    .screen-overlay {
+      position: absolute;
+      left: 20%;
+      top: 32%;
+      width: 60%;
+      height: 36%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6; /* above hit area and image */
+      pointer-events: auto;
+    }
+
+    /* Islands container inside the jukebox screen */
+    .islands-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0;
+      z-index: 7;
+      width: 100%;
+      height: 100%;
+
+      border-radius: 12px;
+
+    }
+
+    .island {
+      position: relative;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      user-select: none;
+      bottom: -100px;
+      left: 50%;
+
+    }
+
+
+    .island.active { transform: scale(1.08); box-shadow: 0 20px 50px rgba(212, 158, 251, 0.4); border: 3px solid #d49efb; }
+
+    .guitar-island { width: 200px; height: 200px; background: #e6d7ff; border: 3px solid rgba(255,255,255,0.35); }
+    .piano-island  { width: 180px; height: 180px; background: #ffd7e6; border: 3px solid rgba(255,255,255,0.35); }
+
+    .island-text {
+      position: absolute;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      letter-spacing: 1px;
+    }
+    .guitar-island .island-text.top,
+    .piano-island .island-text.top { top: 12%; left: 50%; transform: translateX(-50%); }
+    .guitar-island .island-text.bottom,
+    .piano-island .island-text.bottom { bottom: 12%; left: 50%; transform: translateX(-50%); }
+
+    .instrument-image { width: 90px; height: 90px; margin: 12px 0; }
+
+    .coming-soon-banner {
+      position: absolute;
+      top: -10px; right: -10px;
+      background: #ff6b6b; color: var(--white);
+      padding: 6px 12px; border-radius: 18px; font-size: 0.75rem; font-weight: 600;
+      transform: rotate(15deg);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 8;
+    }
+
+    /* Controls inside the jukebox screen */
+    .controls-container {
+      position: absolute;
+      bottom: -52%;
+      left: 91.5%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      z-index: 7;
+    }
+
+    .nav-arrow { 
+      width: 0; 
+      height: 0; 
+      border: none; 
+      background: transparent;
+      cursor: pointer; 
+      transition: all 0.3s ease; 
+      position: relative;
+      opacity: 0;
+
+    }
+    .nav-arrow.left  { 
+      border-top: 16px solid transparent;
+      left: -50px;
+      bottom: -5px;
+      border-bottom: 16px solid transparent; border-right: 26px solid #87CEEB; filter: drop-shadow(3px 3px 0 #1E3A8A) drop-shadow(1px 1px 0 #000); }
+    .nav-arrow.right { border-top: 16px solid transparent;
+      right: -50px;
+      bottom: -3px;
+      border-bottom: 16px solid transparent; border-left: 26px solid #87CEEB; filter: drop-shadow(-3px 3px 0 #1E3A8A) drop-shadow(-1px 1px 0 #000); }
+    .nav-arrow:hover { transform: scale(1.1); }
+
+    .select-btn {
+      background: #87CEEB;
+      color: transparent;
+      border: 2px solid #000;
+      border-radius: 26px;
+      opacity: 0;
+  
+      padding: 0.9rem 2.4rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      min-height: 52px;
+      min-width: 110px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 3px 3px 0 #1E3A8A, 1px 1px 0 #000;
+    }
+    .select-btn::before { content: 'SELECT'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #87CEEB; font-size: 1.2rem; font-weight: 700; text-shadow: 1px 1px 0 #fff, -1px -1px 0 #1E3A8A; z-index: 1; }
+    .select-btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 #1E3A8A, 2px 2px 0 #000; }
+    .select-btn:active { transform: translateY(1px); box-shadow: 2px 2px 0 #1E3A8A, 0px 0px 0 #000; }
+    .select-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    /* Responsive tweaks for smaller screens */
+    @media (max-width: 768px) {
+      .guitar-island { width: 160px; height: 160px; }
+      .piano-island  { width: 140px; height: 140px; }
+      .instrument-image { width: 70px; height: 70px; }
+      .island-text { font-size: 0.9rem; }
+      .controls-container { gap: 1rem; bottom: 6%; }
+      .nav-arrow.left  { border-top-width: 14px; border-bottom-width: 14px; border-right-width: 22px; }
+      .nav-arrow.right { border-top-width: 14px; border-bottom-width: 14px; border-left-width: 22px; }
+      .select-btn { padding: 0.7rem 2rem; font-size: 1.05rem; min-height: 46px; }
+      .select-btn::before { font-size: 1.05rem; }
+    }
     
     .jukebox-hit:focus-visible {
       box-shadow: 0 0 0 4px rgba(212, 158, 251, 0.55);
@@ -121,9 +243,7 @@
 
     /* Optional: show where the screen is on hover for debugging
        (comment out when you’re happy with alignment) */
-    .jukebox-wrap:hover .jukebox-hit {
-      /* background: rgba(0, 200, 255, .12); */
-    }
+    
 
     /* Enhanced floating music notes */
     .music-notes {
@@ -335,6 +455,10 @@
   </style>
 </head>
 <body>
+  <style>
+    /* Custom cursor for jukebox area */
+    body, .jukebox-stage, .screen-overlay { cursor: crosshair; }
+  </style>
   <!-- Background Music Notes (Snowflake Style) -->
   <div class="bg-music-notes">
     <div class="bg-note"></div>
@@ -360,17 +484,40 @@
   </div>
 
   <div class="jukebox-stage">
-    <h1 class="jukebox-title">Choose Your Musical Journey</h1>
+
 
     <div class="jukebox-wrap" id="jukebox">
       <img src="Jukebox_Page_Assets/Final_Jukebox_Transparent.png"
            alt="Jukebox"
            class="jukebox-image" />
 
-      <!-- Clickable screen: goes to the instrument selection page -->
-      <a href="lessons_instruments.html"
-         class="jukebox-hit"
-         aria-label="Open instrument selection"></a>
+      <!-- Keep hit area for accessibility/keyboard, but overlay our UI -->
+      <a href="#" class="jukebox-hit" aria-label="Open instrument selection" onclick="openScreenUI(event)"></a>
+
+      <!-- Overlay UI inside the jukebox screen -->
+      <div class="screen-overlay" id="screenOverlay" aria-hidden="false">
+        <!-- Islands -->
+        <div class="islands-container">
+          <div class="island guitar-island active" onclick="selectIsland('guitar')">
+            <div class="island-text top">GUITAR</div>
+            <div class="island-text bottom">ISLAND</div>
+            <img src="Jukebox_Page_Assets/Guitar Island@4x.png" alt="Guitar" class="instrument-image">
+          </div>
+          <div class="island piano-island" onclick="selectIsland('piano')">
+            <div class="island-text top">ISLAND</div>
+            <div class="island-text bottom">PIANO</div>
+            <img src="Jukebox_Page_Assets/Piano Island.png" alt="Piano" class="instrument-image">
+            <div class="coming-soon-banner">COMING SOON</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-container">
+          <button class="nav-arrow left" onclick="navigateIsland('left')" aria-label="Previous instrument"></button>
+          <button class="select-btn" onclick="confirmSelection()">SELECT</button>
+          <button class="nav-arrow right" onclick="navigateIsland('right')" aria-label="Next instrument"></button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -379,77 +526,111 @@
   </div>
 
   <script>
-    // Optional: minimal keyboard support for accessibility (Enter/Space on jukebox)
-    document.addEventListener('keydown', (e) => {
-      const jukebox = document.getElementById('jukebox');
-      if (!jukebox) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        jukebox.querySelector('.jukebox-hit').click();
+    // Instrument selection logic inside the jukebox screen
+    let currentIsland = 0;
+    const islands = ['guitar', 'piano'];
+
+    function openScreenUI(event){
+      if(event){ event.preventDefault(); }
+      // no-op for now; UI is already visible
+    }
+
+    function selectIsland(island) {
+      document.querySelectorAll('.island').forEach(item => item.classList.remove('active'));
+      if (island === 'guitar') {
+        document.querySelector('.guitar-island').classList.add('active');
+        currentIsland = 0;
+      } else if (island === 'piano') {
+        document.querySelector('.piano-island').classList.add('active');
+        currentIsland = 1;
       }
+      updateButtonState();
+    }
+
+    function navigateIsland(direction) {
+      currentIsland = direction === 'left'
+        ? (currentIsland - 1 + islands.length) % islands.length
+        : (currentIsland + 1) % islands.length;
+      selectIsland(islands[currentIsland]);
+    }
+
+    function updateButtonState() {
+      const selectBtn = document.querySelector('.select-btn');
+      const selectedIsland = islands[currentIsland];
+      if (!selectBtn) return;
+      if (selectedIsland === 'piano') {
+        // Hide the select button entirely on piano
+        selectBtn.disabled = true;
+        selectBtn.style.visibility = 'hidden';
+      } else {
+        // Show enabled blue SELECT button on guitar
+        selectBtn.style.visibility = 'visible';
+        selectBtn.textContent = 'SELECT';
+        selectBtn.style.background = '#87CEEB';
+        selectBtn.disabled = false;
+      }
+    }
+
+    function confirmSelection() {
+      const selectedIsland = islands[currentIsland];
+      if (selectedIsland === 'guitar') {
+        window.location.href = 'lessons_guitar.html';
+      } else if (selectedIsland === 'piano') {
+        alert('Piano lessons coming soon!');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectIsland('guitar');
+      // Keyboard support for navigation and select
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); navigateIsland('left'); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); navigateIsland('right'); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmSelection(); }
+      });
     });
   </script>
 
-    <!-- Music notes following cursor -->
+    <!-- Starry cursor trail -->
     <script>
-      let mouseTrail = [];
-      const maxTrailLength = 8;
+      const trailEls = [];
+      const maxTrail = 10;
+      const symbols = ['✦', '✧', '★', '☆', '✨'];
+      const colors = ['#87CEEB', '#66FFCC', '#d49efb', '#fceabb', '#ffffff'];
 
       document.addEventListener('mousemove', (e) => {
-        // Create new music note at cursor position
-        const note = document.createElement('div');
-        note.className = 'cursor-music-note';
-        note.style.left = e.clientX + 'px';
-        note.style.top = e.clientY + 'px';
-        note.style.position = 'fixed';
-        note.style.pointerEvents = 'none';
-        note.style.zIndex = '9999';
-        note.style.color = '#d49efb';
-        note.style.fontSize = '1.2rem';
-        note.style.opacity = '0.8';
-        note.style.transition = 'all 0.3s ease';
-        note.style.textShadow = '0 0 8px rgba(212, 158, 251, 0.6)';
-        
-        // Random music note symbol
-        const symbols = ['♪', '♫', '♩', '♬', '♭', '♯'];
-        note.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        
-        document.body.appendChild(note);
-        
-        // Add to trail array
-        mouseTrail.push(note);
-        
-        // Limit trail length
-        if (mouseTrail.length > maxTrailLength) {
-          const oldNote = mouseTrail.shift();
-          if (oldNote && oldNote.parentNode) {
-            oldNote.parentNode.removeChild(oldNote);
-          }
+        const el = document.createElement('div');
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.position = 'fixed';
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        el.style.transform = 'translate(-50%, -50%) scale(1)';
+        el.style.pointerEvents = 'none';
+        el.style.zIndex = '9999';
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.fontSize = (0.9 + Math.random() * 0.9).toFixed(2) + 'rem';
+        el.style.opacity = '0.9';
+        el.style.transition = 'transform 420ms ease, opacity 480ms ease';
+        el.style.textShadow = '0 0 10px rgba(255,255,255,0.6)';
+
+        document.body.appendChild(el);
+        trailEls.push(el);
+        if (trailEls.length > maxTrail) {
+          const old = trailEls.shift();
+          if (old && old.parentNode) old.parentNode.removeChild(old);
         }
-        
-        // Animate trail notes
-        mouseTrail.forEach((trailNote, index) => {
-          if (trailNote) {
-            const delay = index * 50;
-            setTimeout(() => {
-              trailNote.style.opacity = '0.6';
-              trailNote.style.transform = 'scale(0.8) rotate(' + (index * 15) + 'deg)';
-            }, delay);
-          }
-        });
-        
-        // Remove notes after animation
+
+        // animate up and fade
+        const rotate = (Math.random() * 40 - 20).toFixed(1);
         setTimeout(() => {
-          if (note.parentNode) {
-            note.style.opacity = '0';
-            note.style.transform = 'scale(0.5) rotate(180deg)';
-            setTimeout(() => {
-              if (note.parentNode) {
-                note.parentNode.removeChild(note);
-              }
-            }, 300);
-          }
-        }, 1000);
+          el.style.opacity = '0';
+          el.style.transform = `translate(-50%, -70%) scale(0.85) rotate(${rotate}deg)`;
+        }, 10);
+
+        // cleanup
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 520);
       });
     </script>
   </body>

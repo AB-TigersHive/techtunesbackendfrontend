@@ -132,24 +132,31 @@
     }
     .pickbot-image:hover { transform: scale(1.1) rotate(5deg); animation: bounce 2s infinite; }
 
-    /* Arms overlay (now using separate left/right PNGs at project root) */
+    /* Arms overlay (separate left/right PNGs at project root) */
     .pickbot-arm {
-      position: absolute; width: 90px; height: 120px;
-      background-size: contain; background-repeat: no-repeat;
-      pointer-events: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25)); z-index: 2;
+      position: absolute;
+      width: 65px;
+      height: 85px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+      z-index: 2;
     }
     .pickbot-arm.left {
-      top: 55%; left: -30px; transform-origin: 70% 15%;
+      top: 45%;
+      left: -22px;
+      transform-origin: 80% 18%;
       background-image: url("Base Hands@4x - Left.png");
-      animation: waveLeft 2.2s ease-in-out infinite;
+      transform: translateY(-50%);
     }
     .pickbot-arm.right {
-      top: 50%; right: -35px; transform-origin: 30% 15%;
+      top: 45%;
+      right: -22px;
+      transform-origin: 20% 18%;
       background-image: url("Base Hands@4x - Right.png");
-      animation: waveRight 2s ease-in-out infinite;
+      transform: translateY(-50%);
     }
-    @keyframes waveRight { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-8deg); } }
-    @keyframes waveLeft  { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
 
     .dialogue-bubble {
       background: linear-gradient(135deg, var(--primary-purple), #e8c5ff); color: #2d1b3d;

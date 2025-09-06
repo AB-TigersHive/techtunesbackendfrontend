@@ -248,28 +248,29 @@
     /* Arm overlays - FIXED PATHS */
 .pickbot-arm {
   position: absolute;
-  width: 60px;
-  height: 80px;
+  width: 65px;
+  height: 85px;
   background-size: contain;
   background-repeat: no-repeat;
   z-index: 2;
   pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
 }
 
 .pickbot-arm.left {
-  top: 35%;
-  left: -15px;
-  transform-origin: 80% 20%;
-  background-image: url("Base Hands@4x - Left.png");  /* Direct path since both are in root */
-  animation: waveLeft 2.2s ease-in-out infinite;
+  top: 45%;
+  left: -22px;
+  transform-origin: 80% 18%;
+  background-image: url("Base Hands@4x - Left.png");
+  transform: translateY(-50%);
 }
 
 .pickbot-arm.right {
-  top: 35%;
-  right: -15px;
-  transform-origin: 20% 20%;
-  background-image: url("Base Hands@4x - Right.png");  /* Direct path since both are in root */
-  animation: waveRight 2.2s ease-in-out infinite;
+  top: 45%;
+  right: -22px;
+  transform-origin: 20% 18%;
+  background-image: url("Base Hands@4x - Right.png");
+  transform: translateY(-50%);
 }
 
     @keyframes waveLeft {
@@ -517,6 +518,8 @@
           <div class="pickbot-wrapper">
             <div class="pickbot-character">
               <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
+              <div class="pickbot-arm left"></div>
+              <div class="pickbot-arm right"></div>
             </div>
           </div>
         </div>

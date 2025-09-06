@@ -74,23 +74,27 @@
 /* ─── arms styling ─── */
 .pickbot-arm {
   position: absolute;
-  width: 90px;      /* tweak to match your hand-png size */
-  height: 80px;     /* tweak as needed */
+  width: 65px;
+  height: 85px;
   background-size: contain;
   background-repeat: no-repeat;
-  background-image: url("images/Choice Elements/Hands/Base Hands@4x.png");
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+  z-index: 2;
 }
 .pickbot-arm.left {
-  top: 50%;                    /* vertically centered */
-  left: -30px;                 /* stick out to the left */
+  top: 45%;
+  left: -22px;
+  transform-origin: 80% 18%;
+  background-image: url("Base Hands@4x - Left.png");
   transform: translateY(-50%);
-  background-image: url("images/Choice Elements/Hands/Base Hands@4x.png");
 }
 .pickbot-arm.right {
-  top: 50%;
-  right: -30px;                /* stick out to the right */
-  transform: translateY(-50%) scaleX(-1); /* flip horizontally */
-  background-image: url("images/Choice Elements/Hands/Base Hands@4x.png");
+  top: 45%;
+  right: -22px;
+  transform-origin: 20% 18%;
+  background-image: url("Base Hands@4x - Right.png");
+  transform: translateY(-50%);
 }
 
 
