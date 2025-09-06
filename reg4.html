@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
   <link rel="stylesheet" href="css/pickbot.css">
-  
+  <link rel="stylesheet" href="css/chatbot.css">
   
   <nav class="main-nav">
     <a href="index.html">Home</a> |
@@ -168,57 +168,16 @@
       animation: scaleIn 0.8s ease 0.2s both;
     }
 
-    /* Character section: dialogue on left, PickBot on right */
     .header-section {
-      margin-bottom: 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
     }
 
-    .character-section {
+    .character-container {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
+      justify-content: center;
       margin-bottom: 2rem;
-    }
-
-    .dialogue-bubble {
-      flex: 1;
-      background: linear-gradient(135deg, var(--primary-purple), #e8c5ff);
-      color: #2d1b3d;
-      border: var(--border-width) solid #2d1b3d;
-      border-radius: 25px;
-      padding: 1.2rem 1.6rem;
-      font-size: 1.4rem;
-      font-weight: 600;
-      position: relative;
-      box-shadow: 0 8px 25px var(--shadow-light);
-      line-height: 1.3;
-      animation: slideInUp 0.8s ease 0.4s both;
-    }
-
-    .dialogue-bubble::after {
-      content: '';
-      position: absolute;
-      right: -15px;
-      top: 50%;
-      width: 0;
-      height: 0;
-      border: 15px solid transparent;
-      border-left: 15px solid var(--primary-purple);
-      transform: translateY(-50%);
-      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
-    }
-
-    .pickbot-wrapper {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .pickbot-character {
-      position: relative;
-      display: inline-block;
+      left: 10px;
     }
 
     .pickbot-image {
@@ -230,61 +189,41 @@
     }
 
     .pickbot-image:hover {
-      transform: scale(1.05) rotate(3deg);
+      transform: scale(1.1) rotate(5deg);
     }
 
-    .pickbot-base {
+    
+
+    .speech-bubble {
+      background: linear-gradient(135deg, var(--primary-purple), #e8c5ff);
+      color: #2d1b3d;
+      border: var(--border-width) solid #2d1b3d;
+      border-radius: 25px;
+      padding: 1.5rem 2rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+      position: relative;
+      margin: 2rem auto;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 8px 25px var(--shadow-light);
+      animation: slideInUp 0.8s ease 0.6s both;
+      line-height: 1.3;
+    }
+    
+
+
+    .speech-bubble::after {
+      content: '';
       position: absolute;
-      bottom: 0;
+      bottom: -15px;
       left: 50%;
+      width: 0;
+      height: 0;
+      border: 15px solid transparent;
+      border-top: 15px solid var(--primary-purple);
       transform: translateX(-50%);
-      max-width: 210px;
-      height: auto;
-      z-index: -1; /* Ensure it's behind the main PickBot image */
-      opacity: 0.3; /* Make it slightly transparent */
-    }
-
-    /* Arm overlays */
-    /* Arm overlays - FIXED PATHS */
-.pickbot-arm {
-  position: absolute;
-  width: 65px;
-  height: 85px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  z-index: 2;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
-}
-
-.pickbot-arm.left {
-  top: 45%;
-  left: -22px;
-  transform-origin: 80% 18%;
-  background-image: url("Base Hands@4x - Left.png");
-  transform: translateY(-50%);
-}
-
-.pickbot-arm.right {
-  top: 45%;
-  right: -22px;
-  transform-origin: 20% 18%;
-  background-image: url("Base Hands@4x - Right.png");
-  transform: translateY(-50%);
-}
-
-    @keyframes waveLeft {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-15deg); }
-      50% { transform: rotate(10deg); }
-      75% { transform: rotate(-8deg); }
-    }
-
-    @keyframes waveRight {
-      0%, 100% { transform: scaleX(-1) rotate(0deg); }
-      25% { transform: scaleX(-1) rotate(15deg); }
-      50% { transform: scaleX(-1) rotate(-10deg); }
-      75% { transform: scaleX(-1) rotate(8deg); }
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
     }
 
     .question-title {
@@ -458,8 +397,15 @@
         padding: 2rem 1.5rem;
       }
 
-      .pickbot-image { max-width: 170px; }
-      .pickbot-base { max-width: 170px; }
+      .speech-bubble {
+        font-size: 1.3rem;
+        padding: 1.2rem 1.5rem;
+        margin: 1.5rem auto;
+      }
+
+      .pickbot-image {
+        max-width: 160px;
+      }
 
       .question-title {
         font-size: 1.5rem;
@@ -481,20 +427,62 @@
         display: none;
       }
 
-      .character-section {
-        flex-direction: column;
-        align-items: stretch;
+      .speech-bubble {
+        font-size: 1.1rem;
       }
-      .dialogue-bubble::after {
-        right: auto;
-        left: 20px;
-        border-left: none;
-        border-right: 15px solid var(--primary-purple);
+
+      .question-title {
+        font-size: 1.3rem;
       }
-      .question-title { font-size: 1.3rem; }
-      .skill-label { font-size: 1.1rem; }
-      .pickbot-image { max-width: 150px; }
-      .pickbot-base { max-width: 150px; }
+
+      .skill-label {
+        font-size: 1.1rem;
+      }
+      /* ─── pickbot wrapper ─── */
+.pickbot-character {
+  position: relative;
+  display: inline-block; /* so the arms position to the img */
+
+}
+
+.pickbot-character img.pickbot-image {
+  display: block;
+}
+
+
+  /* ─── LEGS ─── */
+  .pickbot-leg {
+  position: absolute;
+  bottom: 0;           /* anchor at the bottom of wrapper */
+  width: 120px;        /* tweak to match your legs art */
+  height: 100px;       /* tweak to match your legs art */
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  transform-origin: center bottom;
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+  animation: popIn 0.8s ease 0.4s both;
+}
+.pickbot-leg.left {
+  left: 34%;
+  width: 30px;                  /* match your left.png/right.png pixel size */
+  height: 150px;                      /* tweak % until it sits under left shoe */
+  background-image: url("../images/left.png");
+}
+
+/* ─── right leg under right foot ─── */
+.pickbot-leg.right {
+  left: 61%;
+  width: 30px;                  /* match your left.png/right.png pixel size */
+  height: 150px;                      /* tweak % until it sits under left shoe */
+                      /* tweak % until it sits under right shoe */
+  background-image: url("../images/right.png");
+}
+
+
+
+
     }
   </style>
 </head>
@@ -511,17 +499,11 @@
   <main class="main-container">
     <div class="registration-card">
       <div class="header-section">
-        <div class="character-section">
-          <div class="dialogue-bubble">
-            NO SHAME IN STARTING FROM SCRATCH - I GOT YOU!
-          </div>
-          <div class="pickbot-wrapper">
-            <div class="pickbot-character">
-              <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
-              <div class="pickbot-arm left"></div>
-              <div class="pickbot-arm right"></div>
-            </div>
-          </div>
+        <div class="character-container">
+          <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
+        </div>
+        <div class="speech-bubble">
+          NO SHAME IN STARTING FROM SCRATCH - I GOT YOU!
         </div>
       </div>
 
@@ -571,7 +553,7 @@
       });
     });
 
-    // Persist selection and enable continue
+    // Ensure continue button is only enabled when an option is selected
     const continueBtn = document.querySelector('.continue-btn');
     const radioButtons = document.querySelectorAll('input[name="skillLevel"]');
     
@@ -582,21 +564,49 @@
       radio.addEventListener('change', () => {
         continueBtn.style.opacity = '1';
         continueBtn.style.pointerEvents = 'auto';
-
-        // Save locally
-        localStorage.setItem('onboarding.skillLevel', radio.value);
-        // Best-effort sync to backend
-        fetch('http://localhost:8001/onboarding/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ step: 'skillLevel', data: { skillLevel: radio.value } })
-        }).catch(() => {});
       });
     });
   </script>
   <script src="js/mousetrail.js"></script>
   <script src="js/pickbot.js"></script>
 
+ <!-- PickBot Chatbot -->
+<div class="pickbot-chatbot">
+    <button class="pickbot-toggle" id="pickbot-toggle">
+        <img src="images/PickBot1.png" alt="PickBot" class="pickbot-avatar">
+        <div class="pickbot-notification" id="pickbot-notification">1</div>
+    </button>
+    
+    <div class="pickbot-window" id="pickbot-window">
+        <div class="pickbot-header">
+            <div class="pickbot-header-content">
+                <h3>PickBot Assistant</h3>
+                <p>Smart • Helpful • Content Filtered</p>
+            </div>
+        </div>
+        
+        <div class="pickbot-messages" id="pickbot-messages">
+            <div class="pickbot-message bot">
+                <img src="images/PickBot1.png" alt="PickBot" class="pickbot-bot-avatar">
+                <div class="pickbot-message-content">
+                    Hi! I'm PickBot! I'm here to help you throughout your journey on this website. Ask me anything about guitars, music, or tech!
+                </div>
+            </div>
+        </div>
+        
+        <div class="pickbot-input-area">
+            <div class="pickbot-input-container">
+                <input type="text" 
+                       class="pickbot-input" 
+                       id="pickbot-input" 
+                       placeholder="Type your message..." 
+                       maxlength="500">
+                <button class="pickbot-send-btn" id="pickbot-send-btn"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/chatbot.js"></script>
 
 </body>
 </html>

@@ -8,18 +8,16 @@
   <!-- Utility CSS (relative path) -->
   <link rel="stylesheet" href="css/mousetrail.css">
 
+  <link rel="stylesheet" href="css/chatbot.css">
+
   <style>
-    html { 
-      height: 100%;
-      overflow: hidden; 
-    }
     /* ─── Body + Background Images ─── */
     body {
       margin: 0;
       padding: 0;
       height: 100vh;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
       background-image:
         url('images/Floor.png'),
         url('images/Brick_Wall.png'),
@@ -33,9 +31,12 @@
         center,
         top left;
       background-repeat:
-
+        no-repeat,
+        no-repeat,
         no-repeat;
       background-attachment:
+        scroll,
+        scroll,
         scroll;
       z-index: 0;
     }
@@ -145,7 +146,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 330px;
-      height: 1000px;
+      height: 880px;
       background-image: url('images/LessonIsland.png');
       transform-origin: center bottom;
     }
@@ -153,8 +154,8 @@
   position: absolute;
   top: -15%;    /* adjust as needed */
   left: 2%;   /* position next to impact */
-  width: 450px;
-  height: 550px;
+  width: 400px;
+  height: 400px;
   background-image: url("images/Background/Lamp Dressing Room@4x.png");
   background-size: contain;
   background-repeat: no-repeat;
@@ -166,7 +167,7 @@
       bottom: 20%;
       left: 5%;
       width: 800px;
-      height: 350px;
+      height: 300px;
       background-image: url('images/TuneStation.png');
       background-position: left;
     }
@@ -174,8 +175,8 @@
       position: absolute;
       bottom: 20%;
       right: 5%;
-      width: 440px;
-      height: 410px;
+      width: 300px;
+      height: 300px;
       background-image: url('images/SongSearch.png');
       background-position: right;
     }
@@ -183,16 +184,16 @@
       position: absolute;
       top: 15%;
       left: 15%;
-      width: 300px;
-      height: 240px;
+      width: 200px;
+      height: 200px;
       background-image: url('images/Impact.png');
     }
     .profile {
       position: absolute;
       top: 10%;
       right: 10%;
-      width: 300px;
-      height: 300px;
+      width: 200px;
+      height: 200px;
       background-image: url('images/Profile.png');
     }
 
@@ -216,7 +217,6 @@
       left: 0;
       width: 100%;
       height: 100%;
-      overflow: hidden;
       pointer-events: none;
       z-index: 1;
     }
@@ -252,13 +252,9 @@
   <!-- NAV BAR -->
   <nav>
     <ul>
-      <li><a href="homepage.html">Home</a></li>
-      <li><a href="lesson_island.html">Lessons</a></li>
-      <li><a href="guitar_tuner.html">Tuner</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="profile.html">Profile</a></li>
-      <li><a href="instructor.html">Instructor</a></li>
-      <li><a href="admin.html">Admin</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="login.html" id="nav-login">Login</a></li>
+      <li><a href="profile.html" id="nav-profile">Profile</a></li>
       <li><a href="#" id="nav-logout" style="display:none">Logout</a></li>
     </ul>
   </nav>
@@ -270,7 +266,7 @@
 
   <!-- MAIN CONTENT -->
   <div class="logo"></div>
-  <a href="lesson_island.html" class="lesson-island" aria-label="Lesson Island"></a>
+  <div class="lesson-island"></div>
   <div class="tune-station"></div>
   <div class="song-search"></div>
 
@@ -324,5 +320,43 @@
   <!-- external scripts (relative paths) -->
   <script src="js/mousetrail.js"></script>
   <script src="js/auth.js"></script>
+
+   <!-- PickBot Chatbot -->
+<div class="pickbot-chatbot">
+    <button class="pickbot-toggle" id="pickbot-toggle">
+        <img src="images/PickBot1.png" alt="PickBot" class="pickbot-avatar">
+        <div class="pickbot-notification" id="pickbot-notification">1</div>
+    </button>
+    
+    <div class="pickbot-window" id="pickbot-window">
+        <div class="pickbot-header">
+            <div class="pickbot-header-content">
+                <h3>PickBot Assistant</h3>
+                <p>Smart • Helpful • Content Filtered</p>
+            </div>
+        </div>
+        
+        <div class="pickbot-messages" id="pickbot-messages">
+            <div class="pickbot-message bot">
+                <img src="images/PickBot1.png" alt="PickBot" class="pickbot-bot-avatar">
+                <div class="pickbot-message-content">
+                    Hi! I'm PickBot! I'm here to help you throughout your journey on this website. Ask me anything about guitars, music, or tech!
+                </div>
+            </div>
+        </div>
+        
+        <div class="pickbot-input-area">
+            <div class="pickbot-input-container">
+                <input type="text" 
+                       class="pickbot-input" 
+                       id="pickbot-input" 
+                       placeholder="Type your message..." 
+                       maxlength="500">
+                <button class="pickbot-send-btn" id="pickbot-send-btn"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/chatbot.js"></script>
 </body>
 </html>
