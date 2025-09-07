@@ -34,7 +34,14 @@
   box-shadow: 0 10px 20px rgba(124,58,237,0.35);
 }
 .pickbot-toggle:active { transform: translateY(1px); }
-.pickbot-toggle img.pickbot-avatar { width: 42px; height: 42px; object-fit: contain; }
+.pickbot-toggle img.pickbot-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  border: 1px solid var(--pb-border);
+}
 
 /* Notification badge */
 .pickbot-notification {
@@ -96,7 +103,13 @@
 .pickbot-message.user { justify-content: flex-end; }
 
 .pickbot-bot-avatar {
-  width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; background: #fff; border: 1px solid var(--pb-border);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid var(--pb-border);
+  object-fit: contain;
 }
 .pickbot-message-content {
   max-width: 75%;
