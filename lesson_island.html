@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Tech Tunes - Music Selection</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mousetrail.css">
   <style>
     :root {
       --primary-purple: #d49efb;
@@ -75,11 +76,6 @@
       outline: none;
       transition: all 0.3s ease;
       border-radius: 12px;
-    }
-    
-    .jukebox-wrap:hover .jukebox-hit {
-      background: rgba(212, 158, 251, 0.1);
-      box-shadow: inset 0 0 20px rgba(212, 158, 251, 0.2);
     }
 
     /* --- Jukebox screen overlay for instruments and controls --- */
@@ -455,10 +451,7 @@
   </style>
 </head>
 <body>
-  <style>
-    /* Custom cursor for jukebox area */
-    body, .jukebox-stage, .screen-overlay { cursor: crosshair; }
-  </style>
+
   <!-- Background Music Notes (Snowflake Style) -->
   <div class="bg-music-notes">
     <div class="bg-note"></div>
@@ -574,7 +567,7 @@
     function confirmSelection() {
       const selectedIsland = islands[currentIsland];
       if (selectedIsland === 'guitar') {
-        window.location.href = 'lessons_guitar.html';
+        window.location.href = 'guitar_lesson_island.html';
       } else if (selectedIsland === 'piano') {
         alert('Piano lessons coming soon!');
       }
@@ -591,47 +584,7 @@
     });
   </script>
 
-    <!-- Starry cursor trail -->
-    <script>
-      const trailEls = [];
-      const maxTrail = 10;
-      const symbols = ['✦', '✧', '★', '☆', '✨'];
-      const colors = ['#87CEEB', '#66FFCC', '#d49efb', '#fceabb', '#ffffff'];
-
-      document.addEventListener('mousemove', (e) => {
-        const el = document.createElement('div');
-        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        el.style.position = 'fixed';
-        el.style.left = e.clientX + 'px';
-        el.style.top = e.clientY + 'px';
-        el.style.transform = 'translate(-50%, -50%) scale(1)';
-        el.style.pointerEvents = 'none';
-        el.style.zIndex = '9999';
-        el.style.color = colors[Math.floor(Math.random() * colors.length)];
-        el.style.fontSize = (0.9 + Math.random() * 0.9).toFixed(2) + 'rem';
-        el.style.opacity = '0.9';
-        el.style.transition = 'transform 420ms ease, opacity 480ms ease';
-        el.style.textShadow = '0 0 10px rgba(255,255,255,0.6)';
-
-        document.body.appendChild(el);
-        trailEls.push(el);
-        if (trailEls.length > maxTrail) {
-          const old = trailEls.shift();
-          if (old && old.parentNode) old.parentNode.removeChild(old);
-        }
-
-        // animate up and fade
-        const rotate = (Math.random() * 40 - 20).toFixed(1);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transform = `translate(-50%, -70%) scale(0.85) rotate(${rotate}deg)`;
-        }, 10);
-
-        // cleanup
-        setTimeout(() => {
-          if (el.parentNode) el.parentNode.removeChild(el);
-        }, 520);
-      });
-    </script>
+    <!-- Music note cursor trail -->
+    <script src="js/mousetrail.js"></script>
   </body>
 </html>

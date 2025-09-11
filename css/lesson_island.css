@@ -1,0 +1,197 @@
+/* css/lesson_island.css - Guitar Lesson Island Styles */
+
+/* ─── Lesson Island Specific Styles ─── */
+.lesson-island-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ─── Difficulty Selection States ─── */
+.difficulty-path.selected,
+.difficulty-sign.selected {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 25px rgba(255,255,255,0.9));
+  animation: selectedPulse 2s ease-in-out infinite;
+}
+
+@keyframes selectedPulse {
+  0%, 100% { 
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 25px rgba(255,255,255,0.9));
+  }
+  50% { 
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 30px rgba(255,255,255,1));
+  }
+}
+
+/* ─── Interactive Hover Effects ─── */
+.difficulty-path:hover,
+.difficulty-sign:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.guitar-sign:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── Difficulty Path Animations ─── */
+.difficulty-path {
+  animation: pathFloat 6s ease-in-out infinite;
+}
+
+.difficulty-path:nth-child(1) { animation-delay: 0s; }
+.difficulty-path:nth-child(2) { animation-delay: 1.5s; }
+.difficulty-path:nth-child(3) { animation-delay: 3s; }
+.difficulty-path:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes pathFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ─── Sign Glow Effects ─── */
+.difficulty-sign {
+  animation: signGlow 4s ease-in-out infinite;
+}
+
+.difficulty-sign:nth-child(1) { animation-delay: 0.5s; }
+.difficulty-sign:nth-child(2) { animation-delay: 1s; }
+.difficulty-sign:nth-child(3) { animation-delay: 1.5s; }
+.difficulty-sign:nth-child(4) { animation-delay: 2s; }
+
+@keyframes signGlow {
+  0%, 100% { 
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+  }
+  50% { 
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+  }
+}
+
+/* ─── Mobile Responsive Adjustments ─── */
+@media (max-width: 1024px) {
+  .difficulty-path {
+    width: 250px;
+    height: 160px;
+  }
+  
+  .difficulty-sign {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .guitar-sign {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .difficulty-path {
+    width: 200px;
+    height: 130px;
+  }
+  
+  .difficulty-sign {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .guitar-sign {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .back-button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .difficulty-path {
+    width: 150px;
+    height: 100px;
+  }
+  
+  .difficulty-sign {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .guitar-sign {
+    width: 120px;
+    height: 120px;
+  }
+  
+  nav ul {
+    gap: 1rem;
+  }
+  
+  nav ul li a {
+    font-size: 14px;
+  }
+}
+
+/* ─── Loading Animation ─── */
+.lesson-island-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ─── Accessibility Improvements ─── */
+.difficulty-path:focus,
+.difficulty-sign:focus,
+.guitar-sign:focus {
+  outline: 3px solid rgba(255,255,255,0.8);
+  outline-offset: 4px;
+}
+
+/* ─── High Contrast Mode Support ─── */
+@media (prefers-contrast: high) {
+  .difficulty-path,
+  .difficulty-sign {
+    border: 2px solid rgba(255,255,255,0.8);
+  }
+  
+  .guitar-sign {
+    border: 3px solid rgba(255,255,255,0.9);
+  }
+}
+
+/* ─── Reduced Motion Support ─── */
+@media (prefers-reduced-motion: reduce) {
+  .difficulty-path,
+  .difficulty-sign,
+  .guitar-sign {
+    animation: none;
+  }
+  
+  .lesson-island-container::before {
+    animation: none;
+  }
+}
+

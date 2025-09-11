@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TechTunes • Guitar Lesson Island</title>
+
+  <!-- Utility CSS -->
+  <link rel="stylesheet" href="css/lesson_island.css">
+
+  <style>
+    /* ─── Body + Background ─── */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #000; /* avoid white gutters before image loads */
+    }
+    body {
+      /* ensure full-viewport across browsers */
+      height: 100vh;
+      height: 100svh;
+      height: 100lvh;
+      height: 100dvh;
+      min-height: 100svh;
+      position: relative;
+      background-image: url('images/lesson_island/Background@4x.png');
+      background-size: 150% 150%; /* zoom in background */
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: scroll; /* avoid jitter from fixed backgrounds */
+    }
+
+
+    /* ─── Home Logo Button ─── */
+    .home-logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 15;
+      transition: all 0.3s ease;
+    }
+    .home-icon {
+      width: 50px;
+      height: 50px;
+      background: #87CEEB;
+      border: 2px solid #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .home-logo:hover {
+      transform: translateY(-2px);
+    }
+    .home-logo:hover .home-icon {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      background: #98D8E8;
+    }
+
+    /* ─── Lesson Heading ─── */
+    .lesson-heading {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      text-align: center;
+    }
+    .lesson-heading h1 {
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #8B5CF6 0%, #3B82F6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      line-height: 1.1;
+    }
+    .lesson-heading h1::after {
+      content: 'GUITAR LESSON ISLAND';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(139, 92, 246, 0.4);
+      transform: scaleY(-1);
+      transform-origin: top;
+      opacity: 0.8;
+      line-height: 1.1;
+      margin-top: 10px;
+      z-index: 16;
+    }
+
+    /* ─── Main Container ─── */
+    .lesson-island-container {
+      position: fixed; /* lock to viewport */
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* maintain aspect ratio to prevent distortion */
+      aspect-ratio: 16/9;
+      max-width: 100vw;
+      max-height: 100vh;
+    }
+
+    /* ─── Guitar Sign (Center) ─── */
+    .guitar-sign {
+      position: absolute;
+      top: 56%;
+      left: 48%;
+      right: 60%;
+      transform: translate(-50%, -50%);
+      width: 185vw;
+      height: 18vw;
+      max-width: 264px;
+      max-height: 300px;
+      background-image: url('images/lesson_island/Guitar Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+    .guitar-sign:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+    }
+
+    /* ─── Difficulty Paths ─── */
+    .difficulty-path {
+      position: absolute;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 3;
+    }
+
+    .difficulty-path:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+    }
+
+    /* ─── Wave Animation for Paths ─── */
+    .difficulty-path {
+      animation: pathWave 8s ease-in-out infinite;
+    }
+
+    .beginner-path { animation-delay: 0s; }
+    .medium-path { animation-delay: 2s; }
+    .hard-path { animation-delay: 4s; }
+    .expert-path { animation-delay: 6s; }
+
+    @keyframes pathWave {
+      0%, 100% { 
+        transform: translateY(0px) scale(1);
+        filter: brightness(1);
+      }
+      25% { 
+        transform: translateY(-15px) scale(1.02);
+        filter: brightness(1.1);
+      }
+      50% { 
+        transform: translateY(-8px) scale(1.01);
+        filter: brightness(1.05);
+      }
+      75% { 
+        transform: translateY(-20px) scale(1.03);
+        filter: brightness(1.15);
+      }
+    }
+
+    /* Beginner Path */
+    .beginner-path {
+      top: 25%;
+      right: 54%;
+      width: 105vw;
+      height: 75vw;
+      max-width: 650px;
+      max-height: 350px;
+      background-image: url('images/lesson_island/Beginner Path with grass@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Medium Path */
+    .medium-path {
+      top: 21%;
+      left: 53%;
+      width: 40vw;
+      height: 35vw;
+      max-width: 600px;
+      max-height: 500px;
+      background-image: url('images/lesson_island/Medium Path With Grass@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Hard Path */
+    .hard-path {
+      top: 55%;
+      right: 54%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 650px;
+      max-height: 400px;
+      background-image: url('images/lesson_island/Hard Path with Grass@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* Expert Path */
+    .expert-path {
+      top: 50%;
+      right: 17%;
+      width: 70vw;
+      height: 35vw;
+      max-width: 610px;
+      max-height: 580px;
+      background-image: url('images/lesson_island/Expert Path with Grass@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ─── Difficulty Signs ─── */
+    .difficulty-sign {
+      position: absolute;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 6;
+      width: 8vw;
+      height: 8vw;
+      max-width: 120px;
+      max-height: 120px;
+    }
+
+    
+
+    .beginner-sign {
+      top: 30%;
+      left: 37%;
+      background-image: url('images/lesson_island/Beginner Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .medium-sign {
+      top: 30%;
+      left: 50%;
+      background-image: url('images/lesson_island/Medium Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: none;
+    }
+
+    .hard-sign {
+      top: 63%;
+      right: 55%;
+      background-image: url('images/lesson_island/Hard Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .expert-sign {
+      top: 68%;
+      right: 41%;
+      background-image: url('images/lesson_island/Expert Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ─── Floating Musical Symbols ─── */
+    .floating-symbols {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .musical-symbol {
+      position: absolute;
+      color: rgba(255,255,255,0.2);
+      font-size: 1.5rem;
+      animation: float 20s linear infinite;
+      user-select: none;
+    }
+    .musical-symbol:nth-child(odd) {
+      color: rgba(76,26,128,0.3);
+    }
+    .musical-symbol:nth-child(3n) {
+      color: rgba(0,61,77,0.2);
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    .pulse {
+      animation: float 15s linear infinite, pulse 3s ease-in-out infinite;
+    }
+    .glow {
+      text-shadow: 0 0 10px currentColor;
+    }
+
+    /* ─── Responsive Design ─── */
+    @media (min-width: 1600px) {
+      .lesson-island-container {
+        transform: scale(1.5);
+      }
+    }
+
+    @media (min-width: 2000px) {
+      .lesson-island-container {
+        transform: scale(1.8);
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .lesson-heading h1 {
+        font-size: 28px;
+      }
+      .lesson-heading h1::after {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .difficulty-path {
+        width: 250px;
+        height: 160px;
+      }
+      .difficulty-sign {
+        width: 60px;
+        height: 60px;
+      }
+      .guitar-sign {
+        width: 160px;
+        height: 160px;
+      }
+      .lesson-heading h1 {
+        font-size: 24px;
+      }
+      .lesson-heading h1::after {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .difficulty-path {
+        width: 200px;
+        height: 130px;
+      }
+      .difficulty-sign {
+        width: 50px;
+        height: 50px;
+      }
+      .guitar-sign {
+        width: 140px;
+        height: 140px;
+      }
+      .lesson-heading h1 {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+      }
+      .lesson-heading h1::after {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+        margin-top: 8px;
+      }
+      .home-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .difficulty-path {
+        width: 150px;
+        height: 100px;
+      }
+      .difficulty-sign {
+        width: 40px;
+        height: 40px;
+      }
+      .guitar-sign {
+        width: 120px;
+        height: 120px;
+      }
+      .lesson-heading h1 {
+        font-size: 16px;
+        letter-spacing: 0.3px;
+      }
+      .lesson-heading h1::after {
+        font-size: 16px;
+        letter-spacing: 0.3px;
+        margin-top: 6px;
+      }
+      .home-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .lesson-heading h1 {
+        font-size: 14px;
+        letter-spacing: 0.2px;
+      }
+      .lesson-heading h1::after {
+        font-size: 14px;
+        letter-spacing: 0.2px;
+        margin-top: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Home Logo Button -->
+  <a href="homepage.html" class="home-logo">
+    <div class="home-icon">🏠</div>
+  </a>
+
+  <!-- Guitar Lesson Island Heading -->
+  <div class="lesson-heading">
+    <h1>GUITAR LESSON ISLAND</h1>
+  </div>
+
+  <!-- Main Lesson Island Container -->
+  <div class="lesson-island-container">
+    
+    <!-- Guitar Sign (Center) -->
+    <div class="guitar-sign" onclick="showGuitarInfo()"></div>
+
+    <!-- Difficulty Paths -->
+    <div class="difficulty-path beginner-path" onclick="selectDifficulty('beginner')"></div>
+    <div class="difficulty-path medium-path" onclick="selectDifficulty('medium')"></div>
+    <div class="difficulty-path hard-path" onclick="selectDifficulty('hard')"></div>
+    <div class="difficulty-path expert-path" onclick="selectDifficulty('expert')"></div>
+
+    <!-- Difficulty Signs -->
+    <div class="difficulty-sign beginner-sign" onclick="selectDifficulty('beginner')"></div>
+    <div class="difficulty-sign medium-sign" onclick="selectDifficulty('medium')"></div>
+    <div class="difficulty-sign hard-sign" onclick="selectDifficulty('hard')"></div>
+    <div class="difficulty-sign expert-sign" onclick="selectDifficulty('expert')"></div>
+
+  </div>
+
+  <!-- FLOATING SYMBOLS CONTAINER -->
+  <div id="floating-symbols" class="floating-symbols"></div>
+
+
+
+  <!-- External Scripts -->
+  <script src="js/lesson_island.js"></script>
+  <script>
+    // Disable shimmer overlay from css/lesson_island.css which can cause scrollbars/jitter
+    (function(){
+      const style = document.createElement('style');
+      style.textContent = `
+        .lesson-island-container::before { display: none !important; animation: none !important; }
+      `;
+      document.head.appendChild(style);
+    })();
+
+  </script>
+</body>
+</html>

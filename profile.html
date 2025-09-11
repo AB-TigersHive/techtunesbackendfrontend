@@ -62,20 +62,72 @@
     <!-- Link to full-page avatar editor -->
     <a href="avatar.html" id="edit-avatar-btn" class="btn">Customize Your Avatar</a>
 
-    <!-- Avatar preview -->
+    <!-- Avatar preview - live PickBot character from avatar creation -->
     <div id="avatar-preview-container" style="margin-top:1.5rem; text-align:center;">
       <h3>Your Avatar</h3>
-      <img
-        id="avatar-preview"
-        class="avatar-preview" 
-        alt="Your avatar"
-        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vIEF2YXRhciBZZXQ8L3RleHQ+PC9zdmc+"
-      />
+      <div id="pickbot-display" style="position: relative; display: inline-block; width: 220px; height: 300px; background: transparent; margin: 0 auto;">
+        <!-- PickBot character layers (same as avatar creation page) -->
+        <div id="avatar-base" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 220px; height: 300px; z-index: 4; background-color: #ffffff; mask-image: url('images/ogbot.png'); mask-repeat: no-repeat; mask-position: center; mask-size: contain;"></div>
+        <img id="layer-hands" style="position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) scaleX(1.2); width: 180px; z-index: 5;" src="" alt="Hands">
+        <img id="layer-eyes" style="position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); width: 80px; z-index: 6;" src="" alt="Eyes">
+        <img id="layer-mouth" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 60px; z-index: 7;" src="" alt="Mouth">
+        <img id="layer-accessories" style="position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 8;" src="" alt="Accessories">
+      </div>
     </div>
   </main>
 
   <!-- Mousetrail Utility -->
   <script src="js/mousetrail.js"></script>
+  
+  <!-- Avatar Display Script -->
+  <script>
+    // Load and display the saved avatar
+    function loadAvatar() {
+      // Always prioritize loading the layer data for live PickBot display
+      const savedAvatarData = localStorage.getItem('avatarData');
+      console.log('Loading avatar data:', savedAvatarData);
+      
+      if (savedAvatarData) {
+        try {
+          const avatarData = JSON.parse(savedAvatarData);
+          console.log('Parsed avatar data:', avatarData);
+          
+          // Apply saved data to the PickBot layers
+          if (avatarData.color) {
+            document.getElementById('avatar-base').style.backgroundColor = avatarData.color;
+            console.log('Applied color:', avatarData.color);
+          }
+          if (avatarData.hands) {
+            const handsSrc = `images/Choice Elements/Hands/${avatarData.hands}`;
+            document.getElementById('layer-hands').src = handsSrc;
+            console.log('Applied hands:', handsSrc);
+          }
+          if (avatarData.eyes) {
+            const eyesSrc = `images/Choice Elements/Eyes/${avatarData.eyes}`;
+            document.getElementById('layer-eyes').src = eyesSrc;
+            console.log('Applied eyes:', eyesSrc);
+          }
+          if (avatarData.mouth) {
+            const mouthSrc = `images/Choice Elements/Mouth/${avatarData.mouth}`;
+            document.getElementById('layer-mouth').src = mouthSrc;
+            console.log('Applied mouth:', mouthSrc);
+          }
+          if (avatarData.accessories) {
+            const accessoriesSrc = `images/Choice Elements/Accessories/${avatarData.accessories}`;
+            document.getElementById('layer-accessories').src = accessoriesSrc;
+            console.log('Applied accessories:', accessoriesSrc);
+          }
+        } catch (e) {
+          console.log('Error parsing avatar data:', e);
+        }
+      } else {
+        console.log('No avatar data found in localStorage');
+      }
+    }
+    
+    // Load avatar when page loads
+    document.addEventListener('DOMContentLoaded', loadAvatar);
+  </script>
 
   <!-- load saved avatar if it exists -->
   <script>

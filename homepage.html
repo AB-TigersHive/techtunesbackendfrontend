@@ -18,6 +18,7 @@
       height: 100vh;
       position: relative;
       overflow-x: hidden;
+      overflow-y: hidden;
       background-image:
         url('images/Floor.png'),
         url('images/Brick_Wall.png'),
@@ -39,6 +40,25 @@
         scroll,
         scroll;
       z-index: 0;
+    }
+
+    /* Hide scrollbars */
+    html, body {
+      overflow: hidden;
+    }
+
+    /* Custom scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 0px;
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: transparent;
     }
 
     /* ─── NAVIGATION ─── */
@@ -266,7 +286,7 @@
 
   <!-- MAIN CONTENT -->
   <div class="logo"></div>
-  <div class="lesson-island"></div>
+  <a href="lesson_island.html" class="lesson-island" aria-label="Music Selection"></a>
   <div class="tune-station"></div>
   <div class="song-search"></div>
 
@@ -274,7 +294,7 @@
   <!-- PROFILE BANNER -->
   <a href="profile.html" class="profile"></a>
 
-  <div class="impact"></div>
+  <a href="impact.html" class="impact"></a>
   <div class="light"></div>
 
   <!-- FLOATING SYMBOLS CONTAINER -->

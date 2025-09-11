@@ -89,6 +89,18 @@
       }
     }
 
+    /* PickBot floating animations from impact page */
+    @keyframes pickbotGlow {
+      0%   { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+      50%  { filter: drop-shadow(0 0 14px #4DB8FF) drop-shadow(0 0 28px #1a8cff); }
+      100% { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+    }
+
+    @keyframes pickbotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
     nav {
       display: flex;
       justify-content: space-between;
@@ -203,7 +215,7 @@
       height: auto;
       transition: transform 0.5s ease;
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-      animation: scaleIn 0.8s ease 0.4s both;
+      animation: scaleIn 0.8s ease 0.4s both, pickbotGlow 3s ease-in-out infinite, pickbotFloat 4s ease-in-out infinite;
     }
 
     .pickbot-image:hover {
@@ -486,35 +498,12 @@
         font-size: 1.8rem;
       }
       /* ─── pickbot wrapper ─── */
-.pickbot-character {
-  position: relative;
-  display: inline-block; /* so the arms position to the img */
-}
 
 .pickbot-character img.pickbot-image {
   display: block;
 }
 
 /* ─── arms styling ─── */
-.pickbot-arm {
-  position: absolute;
-  width: 60px;      /* tweak to match your hand-png size */
-  height: 80px;     /* tweak as needed */
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-.pickbot-arm.left {
-  top: 50%;                    /* vertically centered */
-  left: -30px;                 /* stick out to the left */
-  transform: translateY(-50%);
-  background-image: url("images/Choice Elements/Hands/Base Hands@4x.png");
-}
-.pickbot-arm.right {
-  top: 50%;
-  right: -30px;                /* stick out to the right */
-  transform: translateY(-50%) scaleX(-1); /* flip horizontally */
-  background-image: url("images/Choice Elements/Hands/Base Hands@4x.png");
-}
 
     }
   </style>

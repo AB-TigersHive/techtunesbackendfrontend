@@ -212,18 +212,20 @@ nav ul li a:hover::after {
 
 #avatar-preview {
   max-width: 200px;
-  border: 2px solid var(--primary-purple);
-  border-radius: 8px;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
   display: block;
   margin: 0 auto;
-  min-height: 200px;
-  background: rgba(10, 15, 15, 0.6);
+  background: transparent;
   transition: all 0.3s ease;
 }
 
 #avatar-preview:hover {
-  border-color: var(--white);
-  box-shadow: 0 0 15px rgba(212, 158, 251, 0.3);
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(212, 158, 251, 0.5));
 }
 
 /* -------------------------------
@@ -232,9 +234,11 @@ nav ul li a:hover::after {
  /* Avatar preview: center each layer & preserve its natural aspect-ratio */
  #avatar-preview {
   position: relative;
-  width: 200px;      /* or whatever your desired container width */
-  height: 260px;     /* match the tallest art layer */
-margin: 1rem auto;
+  max-width: 300px;
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  margin: 1rem auto;
   background: var(--avatar-color, rgba(255,255,255,0.1));
   border-radius: 8px; /* soften corners */
   overflow: hidden;   /* clip anything outside */

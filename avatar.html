@@ -205,6 +205,39 @@
       });
     }
 
+    // ---------------- Load Saved Avatar ----------------
+    function loadSavedAvatar() {
+      const savedAvatarData = localStorage.getItem('avatarData');
+      if (savedAvatarData) {
+        try {
+          const avatarData = JSON.parse(savedAvatarData);
+          console.log('Loading saved avatar:', avatarData);
+          
+          // Apply saved color
+          if (avatarData.color) {
+            document.getElementById('avatar-base').style.backgroundColor = avatarData.color;
+          }
+          
+          // Apply saved layers
+          if (avatarData.hands) {
+            document.getElementById('layer-hands').src = `images/Choice Elements/Hands/${avatarData.hands}`;
+          }
+          if (avatarData.eyes) {
+            document.getElementById('layer-eyes').src = `images/Choice Elements/Eyes/${avatarData.eyes}`;
+          }
+          if (avatarData.mouth) {
+            document.getElementById('layer-mouth').src = `images/Choice Elements/Mouth/${avatarData.mouth}`;
+          }
+          if (avatarData.accessories) {
+            document.getElementById('layer-accessories').src = `images/Choice Elements/Accessories/${avatarData.accessories}`;
+            currentAccessoryFile = avatarData.accessories;
+          }
+        } catch (e) {
+          console.log('Error loading saved avatar:', e);
+        }
+      }
+    }
+
     // ---------------- Reset / Save ----------------
     function resetAvatar() {
       document.getElementById('avatar-base').style.backgroundColor = '#ffffff';
@@ -215,29 +248,30 @@
     }
 
     document.getElementById('saveAvatarBtn').addEventListener('click', () => {
-      const mirror = document.querySelector('.mirror');
-      html2canvas(mirror, { backgroundColor: null, useCORS: true, allowTaint: true, scale: 2 })
-        .then(canvas => {
-          const dataUrl = canvas.toDataURL('image/png');
-          localStorage.setItem('savedAvatar', dataUrl);
-
-          // Redirect logic: if user came from Freemium with a next target, redirect there ONCE
-          try {
-            const params = new URLSearchParams(window.location.search);
-            const plan = params.get('plan');
-            const next = params.get('next');
-            const onceKey = 'avatar_redirect_once';
-
-            if (plan === 'free' && next && !localStorage.getItem(onceKey)) {
-              localStorage.setItem(onceKey, 'true');
-              window.location.href = next;
-              return;
-            }
-          } catch (_) { /* no-op */ }
-
-          // Default destination
-          window.location.href = 'profile.html';
-        });
+      // Get current layer sources
+      const handsSrc = document.getElementById('layer-hands').src;
+      const eyesSrc = document.getElementById('layer-eyes').src;
+      const mouthSrc = document.getElementById('layer-mouth').src;
+      const accessoriesSrc = document.getElementById('layer-accessories').src;
+      
+      // Extract filenames from full paths
+      const getFilename = (src) => {
+        if (!src || src === '') return '';
+        return src.split('/').pop();
+      };
+      
+      // Save all layer data
+      const avatarData = {
+        hands: getFilename(handsSrc),
+        eyes: getFilename(eyesSrc),
+        mouth: getFilename(mouthSrc),
+        accessories: getFilename(accessoriesSrc),
+        color: document.getElementById('avatar-base').style.backgroundColor || '#ffffff'
+      };
+      localStorage.setItem('avatarData', JSON.stringify(avatarData));
+      
+      // Redirect immediately
+      window.location.href = 'profile.html';
     });
 
     // ---------------- Drag to move (cursor sticks) + wheel to scale ----------------
@@ -375,6 +409,9 @@
         spin();
       }
     });
+    
+    // Load saved avatar when page loads
+    document.addEventListener('DOMContentLoaded', loadSavedAvatar);
     
   </script>
 

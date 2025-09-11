@@ -100,6 +100,18 @@
       40%, 100% { transform: rotateZ(0); }
     }
 
+    /* PickBot floating animations from impact page */
+    @keyframes pickbotGlow {
+      0%   { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+      50%  { filter: drop-shadow(0 0 14px #4DB8FF) drop-shadow(0 0 28px #1a8cff); }
+      100% { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+    }
+
+    @keyframes pickbotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
     nav {
       display: flex;
       justify-content: space-between;
@@ -224,17 +236,13 @@
       justify-content: flex-end;
     }
 
-    .pickbot-character {
-      position: relative;
-      display: inline-block;
-    }
 
     .pickbot-image {
       max-width: 220px;
       height: auto;
       transition: transform 0.5s ease;
       filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-      animation: scaleIn 0.8s ease 0.4s both;
+      animation: scaleIn 0.8s ease 0.4s both, pickbotGlow 3s ease-in-out infinite, pickbotFloat 4s ease-in-out infinite;
       margin-bottom: 2rem;
     }
 
@@ -244,32 +252,8 @@
     }
 
     /* Arm overlays */
-    .pickbot-arm {
-      position: absolute;
-      width: 65px;
-      height: 85px;
-      background-size: contain;
-      background-repeat: no-repeat;
-      pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
-      z-index: 2;
-    }
 
-    .pickbot-arm.left {
-      top: 45%;
-      left: -22px;
-      transform-origin: 80% 18%;
-      background-image: url("Base Hands@4x - Left.png");
-      transform: translateY(-50%);
-    }
 
-    .pickbot-arm.right {
-      top: 45%;
-      right: -22px;
-      transform-origin: 20% 18%;
-      background-image: url("Base Hands@4x - Right.png");
-      transform: translateY(-50%);
-    }
 
     @keyframes waveLeft {
       0%, 100% { transform: rotate(0deg); }
@@ -418,10 +402,7 @@
       <div class="character-section">
         <div class="dialogue-bubble">LET'S KEEP GOING!</div>
         <div class="pickbot-wrapper">
-          <div class="pickbot-character">
-            <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
-            <div class="pickbot-arm left"></div>
-            <div class="pickbot-arm right"></div>
+        <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
           </div>
         </div>
       </div>
