@@ -1,0 +1,384 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impact</title>
+
+  <!-- Chatbot Component -->
+  <link rel="stylesheet" href="css/chatbot.css">
+
+  <style>
+    /* =========================================
+       KNOBS — tweak these without hunting below
+       ========================================= */
+    :root{
+      /* Background + floor */
+      --wall-url: url("./images/Brick_Wall.png");
+      --floor-url: url("./images/Floor.png");
+      --floor-h: 110px;
+
+      /* PickBot placement/size */
+      --bot-width: 320px;
+      --bot-left: 60px;
+      --bot-floor-overlap: -25px;   /* negative = a little lower */
+
+      /* Speech bubble sizing/placement */
+      --bubble-w: 400px;            /* MEDIUM bubble */
+      --bubble-gap: -25px;          /* space between bot & bubble (negative = overlap) */
+      --bubble-lift: 155px;         /* raise bubble above the floor */
+
+      /* Action panel (header + buttons) */
+      --panel-right: 120px;         /* how far from the right edge */
+      --panel-bottom-pad: 24px;     /* base space above the floor */
+      --panel-lift: 2vh;           /* raise header+buttons slightly */
+
+      /* Buttons */
+      --btn-width: 280px;
+
+      /* Baby blue theme */
+      --blue: #4990c0;              /* main baby blue (kept) */
+      --blue-deep: #133db1;         /* darker blue for links */
+      --blue-soft: rgba(200,240,255,.55); /* soft halo */
+
+      /* NEW: nicer gradient stops for the buttons */
+      --blue-light: #62c2ff;
+      --blue-dark:  #3b8fd6;
+    }
+
+    /* ===== Fixed brick wall background ===== */
+    html, body { height: 100%; margin: 0; }
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background-image: var(--wall-url);
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: cover;
+      background-attachment: fixed;
+      background-color: #0b0f12;
+      position: relative;
+    }
+
+    /* ===== Fixed floor strip ===== */
+    body::after{
+      content:"";
+      position: fixed; left:0; right:0; bottom:0;
+      height: var(--floor-h);
+      background-image: var(--floor-url);
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      background-position: center bottom;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== PickBot (fixed, left, big) ===== */
+    .pickbot{
+      position: fixed;
+      bottom: calc(var(--floor-h) + var(--bot-floor-overlap));
+      left: var(--bot-left);
+      width: var(--bot-width);
+      height: auto;
+      z-index: 2;
+
+      /* glowing animation (baby blue only) */
+      animation: pickbotGlow 3s ease-in-out infinite,
+                 pickbotFloat 4s ease-in-out infinite;
+
+    }
+
+    /* ===== Speech bubble (fixed, to the right of PickBot) ===== */
+    .bubble{
+      position: fixed;
+      bottom: calc(var(--floor-h) + var(--bubble-lift));
+      top: auto;
+      left: calc(var(--bot-left) + var(--bot-width) + var(--bubble-gap));
+      width: var(--bubble-w);
+      z-index: 2;
+
+      /* white glow animation */
+      animation: bubbleGlow 3s ease-in-out infinite;
+    }
+
+    .bubble img{ width: 100%; height: auto; display: block; }
+
+    .bubble .text{
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+
+        padding: 36px;
+        font-family: "Comic Sans MS","Comic Sans",cursive;
+        color: #000;
+        line-height: 1.4;
+        font-size: 16px;
+    }
+
+    .bubble .text .title{
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: -8px;
+    }
+
+    .bubble .text .body{
+        font-weight: 600;
+        font-size: 14px;
+        text-indent: 2em;
+        margin: 0;
+    }
+
+    .bubble .text a{
+        color: var(--blue-deep);
+        text-decoration: underline;
+    }
+    .bubble .text a:hover{ text-decoration-thickness: 3px; }
+
+    /* ===== Right-side action panel (header + buttons) ===== */
+    .actions-panel{
+      position: fixed;
+      right: var(--panel-right);
+      bottom: calc(var(--floor-h) + var(--panel-bottom-pad) + var(--panel-lift));
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      z-index: 3;
+      align-items: center;
+    }
+
+    .actions-header{
+      text-align: center;
+      margin-bottom: 20px;
+      font-family: "Comic Sans MS","Comic Sans",cursive;
+    }
+    .actions-header .title{
+      font-size: 32px;
+      font-weight: 800;
+      color: #f1d8aa; /* cream */
+      text-shadow: none;
+      margin: 0;
+    }
+    .actions-header .subtitle{
+      font-size: 16px;
+      font-weight: 600;
+      color: #f1d8aa; /* cream */
+      margin-top: 15px;
+      text-shadow: none;
+    }
+
+    /* ===== Buttons (upgraded color + subtle animations) ===== */
+    .actions-panel .cta{
+      width: var(--btn-width);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid #cdefff;
+      /* prettier baby-blue gradient */
+      background: linear-gradient(180deg, var(--blue-light), var(--blue-dark));
+      color: #042339;
+      text-decoration: none;
+      font-family: "Comic Sans MS","Comic Sans",cursive;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+      margin-top: -10px;
+
+      /* white beveled highlights (top-left & bottom-right) */
+      box-shadow:
+        -2px -2px 4px rgba(255,255,255,0.70),
+         2px  2px 4px rgba(255,255,255,0.35);
+
+      transition: transform .12s ease, box-shadow .15s ease, filter .15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* sheen sweep on hover */
+    .actions-panel .cta::after{
+      content:"";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.20) 40%, transparent 60%);
+      transform: translateX(-120%);
+      transition: transform .6s ease;
+      pointer-events: none;
+    }
+
+    .actions-panel .cta:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow:
+        -2px -2px 5px rgba(255,255,255,0.85),
+         3px  3px 6px rgba(255,255,255,0.45);
+    }
+    .actions-panel .cta:hover::after{ transform: translateX(120%); }
+
+    /* click ripple */
+    .actions-panel .cta::before{
+      content:"";
+      position:absolute;
+      left:50%; top:50%;
+      width:0; height:0;
+      background: rgba(255,255,255,.35);
+      transform: translate(-50%,-50%);
+      border-radius: 999px;
+      opacity: 0;
+      transition: width .35s ease, height .35s ease, opacity .45s ease;
+      pointer-events: none;
+    }
+    .actions-panel .cta:active::before{
+      width:140%;
+      height:140%;
+      opacity:.12;
+    }
+    .actions-panel .cta:active{
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive tweaks ===== */
+    @media (max-width: 900px){
+      :root{
+        --bot-width: 280px;
+        --bubble-w: 360px;
+        --bubble-gap: 22px;
+      }
+      .bubble .text{ font-size: 14px; }
+    }
+    @media (max-width: 640px){
+      :root{
+        --bot-width: 240px;
+        --bubble-w: min(88vw, 360px);
+      }
+      .pickbot{ left: 50%; transform: translateX(-50%); }
+      .bubble{
+        left: 50%; transform: translateX(-50%);
+        bottom: calc(var(--floor-h) + 190px);
+      }
+      .actions-panel{
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: calc(var(--floor-h) + 12px + var(--panel-lift));
+        --btn-width: min(88vw, 320px);
+      }
+    }
+
+    /* ===== Animations (as requested) ===== */
+    @keyframes pickbotGlow {
+      0%   { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+      50%  { filter: drop-shadow(0 0 14px #4DB8FF) drop-shadow(0 0 28px #1a8cff); }
+      100% { filter: drop-shadow(0 0 6px #b3ecff) drop-shadow(0 0 12px #4DB8FF); }
+    }
+
+    @keyframes bubbleGlow {
+      0%   { filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
+      50%  { filter: drop-shadow(0 0 16px rgba(255,255,255,.9)); }
+      100% { filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
+    }
+
+    @keyframes pickbotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); } /* float upward a little */
+    }
+
+  .back-home {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #4c1a80, #9300fc); /* dark → light purple */
+    color: #fff;
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .back-home:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+  }
+
+  </style>
+</head>
+<body>
+  
+  <!-- Back to Home button -->
+  <a href="homepage.html" class="back-home">← Back to Home</a>
+
+  <!-- PickBot on the floor (left) -->
+  <img src="./images/PickBot2.png" alt="PickBot" class="pickbot">
+
+  <!-- Medium bubble (white glow) to the right of PickBot -->
+  <div class="bubble">
+    <img src="images/Onboarding_Assets/Speech_Bubble_2.png" alt="Speech Bubble">
+    <div class="text">
+      <span class="title">PLAY IT FORWARD!</span>&nbsp;
+      <p class="body">
+        Hi! TechTunes is partnering with 
+        <a href="https://www.musicopia.net/" target="_blank" rel="noopener">Musicopia</a> 
+        to help 51 schools in the Philly that don't have music education. You can help by 
+        donating your old instrument, volunteering, or donating money. 20% goes to Musicopia! 
+      </p>
+    </div>
+  </div>
+
+  <!-- Right-side panel with header + baby-blue buttons -->
+  <nav class="actions-panel">
+    <div class="actions-header">
+      <div class="title">IMPACT!</div>
+      <div class="subtitle">Let's make our impact and let's learn more!</div>
+    </div>
+    <a class="cta" href="https://www.musicopia.net/donate2" target="_blank" rel="noopener">Donate Instrument Here</a>
+    <a class="cta" href="https://www.musicopia.net/volunteer" target="_blank" rel="noopener">Volunteer</a>
+    <a class="cta" href="https://www.musicopia.net/donate2" target="_blank" rel="noopener">Donate Money</a>
+    <a class="cta" href="#raised">How much we raised so far!</a>
+  </nav>
+
+  <!-- PickBot Chatbot -->
+  <div class="pickbot-chatbot">
+      <button class="pickbot-toggle" id="pickbot-toggle">
+          <img src="images/PickBot1.png" alt="PickBot" class="pickbot-avatar">
+          <div class="pickbot-notification" id="pickbot-notification">1</div>
+      </button>
+      
+      <div class="pickbot-window" id="pickbot-window">
+          <div class="pickbot-header">
+              <div class="pickbot-header-content">
+                  <h3>PickBot Assistant</h3>
+                  <p>Smart • Helpful • Content Filtered</p>
+              </div>
+          </div>
+          
+          <div class="pickbot-messages" id="pickbot-messages">
+              <div class="pickbot-message bot">
+                  <img src="images/PickBot1.png" alt="PickBot" class="pickbot-bot-avatar">
+                  <div class="pickbot-message-content">
+                      Hi! I'm PickBot! I'm here to help you throughout your journey on this website. Ask me anything about guitars, music, or tech!
+                  </div>
+              </div>
+          </div>
+          
+          <div class="pickbot-input-area">
+              <div class="pickbot-input-container">
+                  <input type="text" 
+                        class="pickbot-input" 
+                        id="pickbot-input" 
+                        placeholder="Type your message..." 
+                        maxlength="500">
+                  <button class="pickbot-send-btn" id="pickbot-send-btn"></button>
+              </div>
+          </div>
+      </div>
+  </div>
+  <script src="js/chatbot.js"></script>
+
+</body>
+</html>
