@@ -23,7 +23,7 @@
       min-height: 100svh;
       position: relative;
       background-image: url('images/Beginner_Path_Assets/Background (2)@4x.png');
-      background-size: 158% 158%;
+      background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
       background-attachment: fixed;
@@ -125,15 +125,15 @@
     .path-background {
       position: absolute;
       top: 50%;
-      left: 50%;
+      left: 43%;
       transform: translate(-50%, -50%);
-      width: 120vw;
-      height: 120vh;
+      width: 110vw;
+      height: 100vh;
       background-image: url('images/Beginner_Path_Assets/Path@4x.png');
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
-      z-index: 1;
+      z-index: 3;
       cursor: pointer;
     }
 
@@ -171,12 +171,16 @@
 
     /* Station Positions */
     .tuner-town {
-      top: 12%;
-      left: 15%;
+      top: 60%;
+      left: 60%;
+      width: 110vw;
+      height: 100vh;
       background-image: url('images/Beginner_Path_Assets/Tuner Town@4x.png');
-      background-size: contain;
+      background-size: 149%;
       background-repeat: no-repeat;
       background-position: center;
+      z-index: 1;
+      transform: translateX(-40%);
     }
 
     .chord-corner {
@@ -244,11 +248,11 @@
     }
 
     /* Station Sign Positions */
-    .tuner-town-sign {
-      top: 9%;
-      left: 13%;
+    .tuner-town-sign {  
+      bottom: 12%;
+      left: 87%;
       background-image: url('images/Beginner_Path_Assets/Tuner Town (2)@4x.png');
-      background-size: contain;
+      background-size: 50%;
       background-repeat: no-repeat;
       background-position: center;
     }
@@ -489,7 +493,7 @@
     <div class="station-sign chord-corner-sign" onclick="showStationInfo('chord-corner')"></div>
     <div class="station-sign strum-street-sign" onclick="showStationInfo('strum-street')"></div>
     <div class="station-sign rhythm-ranch-sign" onclick="showStationInfo('rhythm-ranch')"></div>
-    <div class="station-sign melody-meadows-sign" onclick="showStationInfo('melody-meadows')"></div>
+
 
   </div>
 

@@ -68,10 +68,10 @@
       <div id="pickbot-display" style="position: relative; display: inline-block; width: 220px; height: 300px; background: transparent; margin: 0 auto;">
         <!-- PickBot character layers (same as avatar creation page) -->
         <div id="avatar-base" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 220px; height: 300px; z-index: 4; background-color: #ffffff; mask-image: url('images/ogbot.png'); mask-repeat: no-repeat; mask-position: center; mask-size: contain;"></div>
-        <img id="layer-hands" style="position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) scaleX(1.2); width: 180px; z-index: 5;" src="" alt="Hands">
-        <img id="layer-eyes" style="position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); width: 80px; z-index: 6;" src="" alt="Eyes">
-        <img id="layer-mouth" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 60px; z-index: 7;" src="" alt="Mouth">
-        <img id="layer-accessories" style="position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 8;" src="" alt="Accessories">
+        <img id="layer-hands" style="position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) scaleX(1.2); width: 180px; z-index: 5; display: none;" src="" alt="Hands">
+        <img id="layer-eyes" style="position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); width: 80px; z-index: 6; display: none;" src="" alt="Eyes">
+        <img id="layer-mouth" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 60px; z-index: 7; display: none;" src="" alt="Mouth">
+        <img id="layer-accessories" style="position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 8; display: none;" src="" alt="Accessories">
       </div>
     </div>
   </main>
@@ -99,22 +99,30 @@
           }
           if (avatarData.hands) {
             const handsSrc = `images/Choice Elements/Hands/${avatarData.hands}`;
-            document.getElementById('layer-hands').src = handsSrc;
+            const handsElement = document.getElementById('layer-hands');
+            handsElement.src = handsSrc;
+            handsElement.style.display = 'block';
             console.log('Applied hands:', handsSrc);
           }
           if (avatarData.eyes) {
             const eyesSrc = `images/Choice Elements/Eyes/${avatarData.eyes}`;
-            document.getElementById('layer-eyes').src = eyesSrc;
+            const eyesElement = document.getElementById('layer-eyes');
+            eyesElement.src = eyesSrc;
+            eyesElement.style.display = 'block';
             console.log('Applied eyes:', eyesSrc);
           }
           if (avatarData.mouth) {
             const mouthSrc = `images/Choice Elements/Mouth/${avatarData.mouth}`;
-            document.getElementById('layer-mouth').src = mouthSrc;
+            const mouthElement = document.getElementById('layer-mouth');
+            mouthElement.src = mouthSrc;
+            mouthElement.style.display = 'block';
             console.log('Applied mouth:', mouthSrc);
           }
           if (avatarData.accessories) {
             const accessoriesSrc = `images/Choice Elements/Accessories/${avatarData.accessories}`;
-            document.getElementById('layer-accessories').src = accessoriesSrc;
+            const accessoriesElement = document.getElementById('layer-accessories');
+            accessoriesElement.src = accessoriesSrc;
+            accessoriesElement.style.display = 'block';
             console.log('Applied accessories:', accessoriesSrc);
           }
         } catch (e) {
