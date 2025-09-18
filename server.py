@@ -20,8 +20,17 @@ from database import SessionLocal, engine, get_db
 models.Base.metadata.create_all(bind=engine)
 
 # ───── App & Logging ─────────────────────────────────────────
-logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("techtunes_api")
+logger.setLevel(logging.INFO)
+# Create a file handler
+handler = logging.FileHandler("server.log")
+handler.setLevel(logging.INFO)
+# Create a logging format
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+handler.setFormatter(formatter)
+# Add the handler to the logger
+logger.addHandler(handler)
+
 
 app = FastAPI(title="TechTunes API", version="3.0.0")
 
