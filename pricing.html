@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes - Choose Your Plan</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
@@ -399,14 +400,13 @@
           <div class="plan-title">Freemium</div>
           <div class="plan-description">Perfect to get started on your musical journey</div>
           <ul class="plan-features">
-            <li>Basic guitar lessons</li>
+            <li>First five lessons for free</li>
             <li>Limited song library</li>
-            <li>Limited Community access</li>
             <li>Progress tracking</li>
           </ul>
           <button
             class="plan-button"
-            onclick="window.location.href='login.html?plan=free&next=homepage.html'"
+            onclick="localStorage.setItem('userPlan', 'freemium'); window.location.href='avatar.html'"
           >
             Start Free
           </button>
@@ -416,15 +416,15 @@
           <div class="plan-title">Play it Forward Premium</div>
           <div class="plan-description">Everything you need plus exclusive features and content</div>
           <ul class="plan-features">
-            <li>All premium lessons & courses</li>
+            <li>All premium lessons</li>
             <li>Complete song library</li>
-            <li>Personal AI chatbot</li>
-            <li>Priority support</li>
+            <li>Personal chatbot</li>
             <li>Select your school; See your real time impact!</li>
+            <li>Add & Battle your friends!</li>
           </ul>
           <button
             class="plan-button"
-            onclick="window.location.href='login.html?plan=premium&next=reg1.html'"
+            onclick="localStorage.setItem('userPlan', 'premium'); window.location.href='avatar.html'"
           >
             Go Premium
           </button>
@@ -520,5 +520,6 @@
 </div>
 <script src="js/chatbot.js"></script>
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

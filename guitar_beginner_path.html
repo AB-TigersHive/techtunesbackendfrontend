@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TechTunes • Beginner Path</title>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
 
   <style>
     /* ─── Body + Background ─── */
@@ -14,6 +15,11 @@
       height: 100vh;
       overflow: hidden;
       background-color: #87CEEB;
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100vw;
+      min-height: 100vh;
     }
     body {
       height: 100vh;
@@ -21,60 +27,39 @@
       height: 100lvh;
       height: 100dvh;
       min-height: 100svh;
-      position: relative;
-      background-image: url('images/Beginner_Path_Assets/Background (2)@4x.png');
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-image: url('images/Beginner_Path_Assets/Square.Beginner.png');
       background-size: cover;
-      background-position: center center;
+      background-position: center -300px;
       background-repeat: no-repeat;
-      background-attachment: fixed;
+      background-attachment: scroll;
+      transform-origin: 0 0;
     }
 
-    /* ─── Home Logo Button ─── */
-    .home-logo {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      z-index: 15;
-      transition: all 0.3s ease;
-    }
-    .home-icon {
-      width: 50px;
-      height: 50px;
-      background: #87CEEB;
-      border: 2px solid #000;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .home-logo:hover {
-      transform: translateY(-2px);
-    }
-    .home-logo:hover .home-icon {
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      background: #98D8E8;
-    }
 
     /* ─── Back Button ─── */
     .back-button {
       position: absolute;
       top: 20px;
       right: 20px;
-      z-index: 15;
+      z-index: 100;
       transition: all 0.3s ease;
+      pointer-events: auto;
     }
     .back-icon {
       width: 50px;
       height: 50px;
-      background: #FF6B6B;
+      background: #ff6b6b;
       border: 2px solid #000;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
+      color: white;
+      font-weight: bold;
       box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
     .back-button:hover {
@@ -82,7 +67,523 @@
     }
     .back-button:hover .back-icon {
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      background: #FF8E8E;
+      background: #ff5252;
+    }
+
+
+    /* ─── Yellow Path ─── */
+    .yellow-path {
+      position: absolute;
+      top: 50%;
+      left: 45%;
+      transform: translate(-50%, -50%);
+      width: 160vw;
+      height: 120vh;
+      background-image: url('images/Beginner_Path_Assets/Path@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    /* Disable all hover effects */
+    *:hover {
+      transform: none !important;
+      filter: none !important;
+      box-shadow: none !important;
+    }
+
+    /* ─── Path Tiles ─── */
+    .path-tile {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      z-index: 20;
+      opacity: 0;
+      background: transparent;
+      border: none;
+      pointer-events: none;
+    }
+
+    /* Tile Positions - 25 tiles along the path */
+    .tile-1 { top: 15%; left: 10%; }
+    .tile-2 { top: 20%; left: 15%; }
+    .tile-3 { top: 25%; left: 20%; }
+    .tile-4 { top: 30%; left: 25%; }
+    .tile-5 { top: 35%; left: 30%; }
+    .tile-6 { top: 40%; left: 35%; }
+    .tile-7 { top: 45%; left: 40%; }
+    .tile-8 { top: 50%; left: 45%; }
+    .tile-9 { top: 55%; left: 50%; }
+    .tile-10 { top: 60%; left: 55%; }
+    .tile-11 { top: 65%; left: 60%; }
+    .tile-12 { top: 70%; left: 65%; }
+    .tile-13 { top: 75%; left: 70%; }
+    .tile-14 { top: 80%; left: 75%; }
+    .tile-15 { top: 85%; left: 80%; }
+    .tile-16 { top: 80%; left: 85%; }
+    .tile-17 { top: 75%; left: 90%; }
+    .tile-18 { top: 70%; left: 85%; }
+    .tile-19 { top: 65%; left: 80%; }
+    .tile-20 { top: 60%; left: 75%; }
+    .tile-21 { top: 55%; left: 70%; }
+    .tile-22 { top: 50%; left: 65%; }
+    .tile-23 { top: 45%; left: 60%; }
+    .tile-24 { top: 40%; left: 55%; }
+    .tile-25 { top: 35%; left: 50%; }
+
+    /* ─── User's Custom PickBot Avatar ─── */
+    .pickbot-container {
+      position: absolute;
+      top: 85%;
+      left: 75%;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      pointer-events: none;
+      width: 180px;
+      height: 240px;
+    }
+
+    .avatar-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 200px;
+      z-index: 4;
+      background-color: #ffffff;
+      mask-image: url('images/ogbot.png');
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+
+    .avatar-layer {
+      position: absolute;
+      z-index: 5;
+      display: none;
+    }
+
+    #layer-hands {
+      bottom: 60px;
+      left: 48%;
+      transform: translateX(-50%) scaleX(1.2);
+      width: 160px;
+    }
+
+    #layer-eyes {
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55px;
+      z-index: 6;
+    }
+
+    #layer-mouth {
+      bottom: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      z-index: 7;
+    }
+
+    #layer-accessories {
+      bottom: 110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      z-index: 8;
+    }
+
+    /* ─── Animated Background Features ─── */
+    
+    /* Floating Musical Notes */
+    .floating-notes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-note {
+      position: absolute;
+      font-size: 2rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: bold;
+      animation: floatUp 15s infinite linear;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animated Clouds */
+    .clouds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+      animation: drift 20s infinite linear;
+    }
+
+    .cloud:before {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+    }
+
+    .cloud:after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50px;
+    }
+
+    .cloud1 {
+      width: 80px;
+      height: 40px;
+      top: 20%;
+      animation-duration: 25s;
+    }
+
+    .cloud1:before {
+      width: 50px;
+      height: 50px;
+      top: -25px;
+      left: 10px;
+    }
+
+    .cloud1:after {
+      width: 60px;
+      height: 40px;
+      top: -15px;
+      right: 10px;
+    }
+
+    .cloud2 {
+      width: 60px;
+      height: 30px;
+      top: 40%;
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+
+    .cloud2:before {
+      width: 40px;
+      height: 40px;
+      top: -20px;
+      left: 5px;
+    }
+
+    .cloud2:after {
+      width: 50px;
+      height: 30px;
+      top: -10px;
+      right: 5px;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateX(-100px);
+      }
+      100% {
+        transform: translateX(100vw);
+      }
+    }
+
+    /* Twinkling Stars */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Floating Particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: particleFloat 12s infinite linear;
+    }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) translateX(0px);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* ─── Finish Sign ─── */
+    .finish-sign {
+      position: absolute;
+      top: 10%;
+      left: -2%;
+      width: 300px;
+      height: 400px;
+      background-image: url('images/Beginner_Path_Assets/Finish Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .finish-sign:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.8));
+    }
+
+    /* ─── Melody Meadows ─── */
+    .melody-meadows {
+      position: absolute;
+      top: -7%;
+      right: -7%;
+      width: 800px;
+      height: 700px;
+      background-image: url('images/Beginner_Path_Assets/Melody Meadows@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .melody-meadows:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.8));
+    }
+
+    /* ─── Rhythm Ranch ─── */
+    .rhythm-ranch {
+      position: absolute;
+      top: -0.5%;
+      left: 21%;
+      width: 650px;
+      height: 450px;
+      background-image: url('images/Beginner_Path_Assets/Rhythm Ranch@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .rhythm-ranch:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(128, 0, 128, 0.8));
+    }
+
+    /* ─── Strum Street ─── */
+    .strum-street {
+      position: absolute;
+      top: 8.5%;
+      left: 36%;
+      width: 1000px;
+      height: 800px;
+      background-image: url('images/Beginner_Path_Assets/Strum Street@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .strum-street:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(255, 165, 0, 0.8));
+    }
+
+    /* ─── Strum Street Sign ─── */
+    .strum-street-sign {
+      position: absolute;
+      top: 23%;
+      left: 49%;
+      width: 200px;
+      height: 150px;
+      background-image: url('images/Beginner_Path_Assets/Strum Street Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 15;
+      cursor: pointer;
+    }
+
+    
+
+    /* ─── Rhythm Ranch Sign ─── */
+    .rhythm-ranch-sign {
+      position: absolute;
+      top: 15%;
+      left: 34%;
+      width: 200px;
+      height: 100px;
+      background-image: url('images/Beginner_Path_Assets/Rhythm Ranch Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .rhythm-ranch-sign:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(128, 0, 128, 0.8));
+    }
+
+    /* ─── Chord Corner ─── */
+    .chord-corner {
+      position: absolute;
+      top: 58%;
+      left: 10%;
+      width: 570px;
+      height: 470px;
+      background-image: url('images/Beginner_Path_Assets/Chord Corner@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .chord-corner:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8));
+    }
+
+    /* ─── Chord Corner Sign ─── */
+    .chord-corner-sign {
+      position: absolute;
+      top: 68%;
+      left: 14%;
+      width: 230px;
+      height: 170px;
+      background-image: url('images/Beginner_Path_Assets/Chord Corner Sign@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 20;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .chord-corner-sign:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.8));
+    }
+
+    /* ─── Tuner Town ─── */
+    .tuner-town {
+      position: absolute;
+      top: 52%;
+      left: 55%;
+      width: 1000px;
+      height: 800px;
+      background-image: url('images/Beginner_Path_Assets/Tuner Town@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 10;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tuner-town:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
+    }
+
+    /* ─── Tuner Town Sign ─── */
+    .tuner-town-sign {
+      position: absolute;
+      top: 78%;
+      left: 90%;
+      width: 250px;
+      height: 200px;
+      background-image: url('images/Beginner_Path_Assets/Tuner Town (2)@4x.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      z-index: 20;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tuner-town-sign:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
     }
 
     /* ─── Path Title ─── */
@@ -101,618 +602,280 @@
       margin: 0;
       text-transform: uppercase;
       letter-spacing: 1px;
-      background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+      background: linear-gradient(180deg, #8B5CF6 0%, #3B82F6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       position: relative;
       line-height: 1.1;
     }
-
-    /* ─── Main Container ─── */
-    .beginner-path-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* ─── Path Background ─── */
-    .path-background {
+    .path-title h1::after {
+      content: 'BEGINNER PATH';
       position: absolute;
-      top: 50%;
-      left: 43%;
-      transform: translate(-50%, -50%);
-      width: 110vw;
-      height: 100vh;
-      background-image: url('images/Beginner_Path_Assets/Path@4x.png');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
-      z-index: 3;
-      cursor: pointer;
-    }
-
-    .path-background:hover {
-      animation: pathHoverGlow 2s ease-in-out infinite;
-    }
-
-    @keyframes pathHoverGlow {
-      0%, 100% { 
-        filter: brightness(1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
-      }
-      50% { 
-        filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
-      }
-    }
-
-    /* ─── Station Styles ─── */
-    .station {
-      position: absolute;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      z-index: 5;
-      width: 20vw;
-      height: 20vw;
-      max-width: 300px;
-      max-height: 300px;
-      min-width: 200px;
-      min-height: 200px;
-    }
-
-    .station:hover {
-      transform: scale(1.1);
-      filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
-    }
-
-    /* Station Positions */
-    .tuner-town {
-      top: 60%;
-      left: 60%;
-      width: 110vw;
-      height: 100vh;
-      background-image: url('images/Beginner_Path_Assets/Tuner Town@4x.png');
-      background-size: 149%;
-      background-repeat: no-repeat;
-      background-position: center;
-      z-index: 1;
-      transform: translateX(-40%);
-    }
-
-    .chord-corner {
-      top: 30%;
-      left: 8%;
-      background-image: url('images/Beginner_Path_Assets/Chord Corner@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .strum-street {
-      top: 50%;
-      left: 12%;
-      background-image: url('images/Beginner_Path_Assets/Strum Street@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .rhythm-ranch {
-      top: 70%;
-      left: 18%;
-      background-image: url('images/Beginner_Path_Assets/Rhythm Ranch@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .melody-meadows {
-      top: 40%;
-      right: 15%;
-      background-image: url('images/Beginner_Path_Assets/Melody Meadows@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .finish-sign {
-      top: 15%;
-      right: 8%;
-      background-image: url('images/Beginner_Path_Assets/Finish Sign@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    /* ─── Station Signs ─── */
-    .station-sign {
-      position: absolute;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      z-index: 6;
-      width: 15vw;
-      height: 15vw;
-      max-width: 200px;
-      max-height: 200px;
-      min-width: 120px;
-      min-height: 120px;
-    }
-
-    .station-sign:hover {
-      transform: scale(1.05);
-      filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
-    }
-
-    /* Station Sign Positions */
-    .tuner-town-sign {  
-      bottom: 12%;
-      left: 87%;
-      background-image: url('images/Beginner_Path_Assets/Tuner Town (2)@4x.png');
-      background-size: 50%;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .chord-corner-sign {
-      top: 27%;
-      left: 6%;
-      background-image: url('images/Beginner_Path_Assets/Chord Corner Sign@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .strum-street-sign {
-      top: 47%;
-      left: 10%;
-      background-image: url('images/Beginner_Path_Assets/Strum Street Sign@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .rhythm-ranch-sign {
-      top: 67%;
-      left: 16%;
-      background-image: url('images/Beginner_Path_Assets/Rhythm Ranch Sign@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    .melody-meadows-sign {
-      top: 37%;
-      right: 13%;
-      background-image: url('images/Beginner_Path_Assets/Melody Meadows@4x.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    /* ─── Progress Indicator ─── */
-    .progress-indicator {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      background: rgba(0,0,0,0.7);
-      padding: 10px 20px;
-      border-radius: 25px;
-      color: white;
-      font-family: Arial, sans-serif;
-      font-weight: bold;
-    }
-
-    /* ─── Station Info Modal ─── */
-    .station-modal {
-      position: fixed;
-      top: 0;
+      top: 100%;
       left: 0;
       width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      backdrop-filter: blur(5px);
+      font-family: 'Arial Black', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(139, 92, 246, 0.4);
+      transform: scaleY(-1);
+      line-height: 1.1;
     }
 
-    .modal-content {
-      background: white;
-      border-radius: 16px;
-      padding: 0;
-      max-width: 500px;
-      width: 90%;
-      max-height: 80vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
 
-    .modal-header {
-      background: linear-gradient(135deg, #4CAF50, #2E7D32);
-      color: white;
-      padding: 20px;
-      border-radius: 16px 16px 0 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-size: 24px;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      color: white;
-      font-size: 24px;
-      cursor: pointer;
-      padding: 0;
-      width: 30px;
-      height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      transition: background 0.3s ease;
-    }
-
-    .close-btn:hover {
-      background: rgba(255,255,255,0.2);
-    }
-
-    .modal-body {
-      padding: 20px;
-    }
-
-    .modal-actions {
-      padding: 20px;
-      border-top: 1px solid #eee;
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    .btn {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-
-    .btn-secondary {
-      background: #f5f5f5;
-      color: #666;
-    }
-
-    .btn-secondary:hover {
-      background: #e0e0e0;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #4CAF50, #2E7D32);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(76,175,80,0.3);
-    }
-
-    /* ─── Responsive Design ─── */
-    @media (max-width: 1024px) {
-      .station {
-        width: 15vw;
-        height: 15vw;
-        max-width: 120px;
-        max-height: 120px;
-      }
-      .station-sign {
-        width: 10vw;
-        height: 10vw;
-        max-width: 80px;
-        max-height: 80px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .station {
-        width: 18vw;
-        height: 18vw;
-        max-width: 100px;
-        max-height: 100px;
-      }
-      .station-sign {
-        width: 12vw;
-        height: 12vw;
-        max-width: 70px;
-        max-height: 70px;
-      }
-      .path-title h1 {
-        font-size: 24px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .station {
-        width: 20vw;
-        height: 20vw;
-        max-width: 80px;
-        max-height: 80px;
-      }
-      .station-sign {
-        width: 14vw;
-        height: 14vw;
-        max-width: 60px;
-        max-height: 60px;
-      }
-      .path-title h1 {
-        font-size: 20px;
-      }
-    }
   </style>
 </head>
 <body>
-  <!-- Home Logo Button -->
-  <a href="homepage.html" class="home-logo">
-    <div class="home-icon">🏠</div>
-  </a>
+
 
   <!-- Back Button -->
   <a href="guitar_lesson_island.html" class="back-button">
     <div class="back-icon">←</div>
   </a>
 
-
-  <!-- Main Beginner Path Container -->
-  <div class="beginner-path-container">
-    
-    <!-- Path Background -->
-    <div class="path-background"></div>
-
-    <!-- Stations -->
-    <div class="station tuner-town" onclick="showStationInfo('tuner-town')"></div>
-    <div class="station chord-corner" onclick="showStationInfo('chord-corner')"></div>
-    <div class="station strum-street" onclick="showStationInfo('strum-street')"></div>
-    <div class="station rhythm-ranch" onclick="showStationInfo('rhythm-ranch')"></div>
-    <div class="station melody-meadows" onclick="showStationInfo('melody-meadows')"></div>
-    <div class="station finish-sign" onclick="showStationInfo('finish')"></div>
-
-    <!-- Station Signs -->
-    <div class="station-sign tuner-town-sign" onclick="showStationInfo('tuner-town')"></div>
-    <div class="station-sign chord-corner-sign" onclick="showStationInfo('chord-corner')"></div>
-    <div class="station-sign strum-street-sign" onclick="showStationInfo('strum-street')"></div>
-    <div class="station-sign rhythm-ranch-sign" onclick="showStationInfo('rhythm-ranch')"></div>
-
-
+  <!-- Path Title -->
+  <div class="path-title">
+    <h1>BEGINNER PATH</h1>
   </div>
 
+  <!-- Yellow Path -->
+  <div class="yellow-path">
+    <!-- Path Tiles (25 tiles total) -->
+    <div class="path-tile tile-1"></div>
+    <div class="path-tile tile-2"></div>
+    <div class="path-tile tile-3"></div>
+    <div class="path-tile tile-4"></div>
+    <div class="path-tile tile-5"></div>
+    <div class="path-tile tile-6"></div>
+    <div class="path-tile tile-7"></div>
+    <div class="path-tile tile-8"></div>
+    <div class="path-tile tile-9"></div>
+    <div class="path-tile tile-10"></div>
+    <div class="path-tile tile-11"></div>
+    <div class="path-tile tile-12"></div>
+    <div class="path-tile tile-13"></div>
+    <div class="path-tile tile-14"></div>
+    <div class="path-tile tile-15"></div>
+    <div class="path-tile tile-16"></div>
+    <div class="path-tile tile-17"></div>
+    <div class="path-tile tile-18"></div>
+    <div class="path-tile tile-19"></div>
+    <div class="path-tile tile-20"></div>
+    <div class="path-tile tile-21"></div>
+    <div class="path-tile tile-22"></div>
+    <div class="path-tile tile-23"></div>
+    <div class="path-tile tile-24"></div>
+    <div class="path-tile tile-25"></div>
+  </div>
 
+  <!-- Finish Sign -->
+  <div class="finish-sign"></div>
+
+  <!-- Melody Meadows -->
+  <div class="melody-meadows"></div>
+
+  <!-- Rhythm Ranch -->
+  <div class="rhythm-ranch"></div>
+
+  <!-- Strum Street -->
+  <div class="strum-street"></div>
+
+  <!-- Strum Street Sign -->
+  <div class="strum-street-sign"></div>
+
+  <!-- Strum Street Sign Leg (behind road) -->
+  <div class="strum-street-sign-leg"></div>
+
+  <!-- Rhythm Ranch Sign -->
+  <div class="rhythm-ranch-sign"></div>
+
+  <!-- Chord Corner -->
+  <div class="chord-corner"></div>
+
+  <!-- Chord Corner Sign -->
+  <div class="chord-corner-sign"></div>
+
+  <!-- Tuner Town -->
+  <div class="tuner-town"></div>
+
+  <!-- Tuner Town Sign -->
+  <div class="tuner-town-sign"></div>
+
+  <!-- User's Custom PickBot Avatar -->
+  <div id="pickbot-display" class="pickbot-container">
+    <!-- PickBot character layers (same as avatar creation page) -->
+    <div id="avatar-base" class="avatar-base"></div>
+    <img id="layer-hands" class="avatar-layer" src="" alt="Hands">
+    <img id="layer-eyes" class="avatar-layer" src="" alt="Eyes">
+    <img id="layer-mouth" class="avatar-layer" src="" alt="Mouth">
+    <img id="layer-accessories" class="avatar-layer" src="" alt="Accessories">
+  </div>
+
+  <!-- Animated Background Features -->
+  <div class="floating-notes" id="floating-notes"></div>
+  <div class="clouds">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+  </div>
+  <div class="stars" id="stars"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- External Scripts -->
+  <script src="js/lesson_island.js"></script>
   <script>
-    // Station information
-    const STATIONS = {
-      'tuner-town': {
-        name: 'Tuner Town',
-        description: 'Learn the basics of guitar tuning and get your instrument ready to play!',
-        skills: ['Guitar tuning', 'String names', 'Tuning techniques', 'Ear training'],
-        lessons: [
-          'Standard tuning (E-A-D-G-B-E)',
-          'Using electronic tuners',
-          'Tuning by ear',
-          'String maintenance'
-        ],
-        color: '#4CAF50'
-      },
-      'chord-corner': {
-        name: 'Chord Corner',
-        description: 'Master the essential open chords that form the foundation of guitar playing.',
-        skills: ['Open chords', 'Chord shapes', 'Finger placement', 'Chord transitions'],
-        lessons: [
-          'C Major chord',
-          'G Major chord',
-          'D Major chord',
-          'E Minor chord',
-          'A Major chord'
-        ],
-        color: '#2196F3'
-      },
-      'strum-street': {
-        name: 'Strum Street',
-        description: 'Develop your strumming technique and learn essential rhythm patterns.',
-        skills: ['Strumming patterns', 'Rhythm basics', 'Downstrokes', 'Upstrokes'],
-        lessons: [
-          'Basic downstroke strumming',
-          'Down-up strumming pattern',
-          '4/4 time signature',
-          'Common strumming patterns'
-        ],
-        color: '#FF9800'
-      },
-      'rhythm-ranch': {
-        name: 'Rhythm Ranch',
-        description: 'Build your rhythm skills and learn to keep time like a pro.',
-        skills: ['Time keeping', 'Metronome use', 'Rhythm patterns', 'Tempo control'],
-        lessons: [
-          'Understanding beats and measures',
-          'Using a metronome',
-          'Basic rhythm patterns',
-          'Playing in time'
-        ],
-        color: '#9C27B0'
-      },
-      'melody-meadows': {
-        name: 'Melody Meadows',
-        description: 'Learn to play simple melodies and develop your musical ear.',
-        skills: ['Single notes', 'Melody playing', 'Ear training', 'Fingerpicking basics'],
-        lessons: [
-          'Playing single notes',
-          'Simple melodies',
-          'Fingerpicking technique',
-          'Reading tablature'
-        ],
-        color: '#F44336'
-      },
-      'finish': {
-        name: 'Path Complete!',
-        description: 'Congratulations! You have completed the Beginner Path.',
-        skills: ['All beginner skills mastered'],
-        lessons: ['Ready for intermediate level'],
-        color: '#4CAF50'
-      }
-    };
-
-    let completedStations = JSON.parse(localStorage.getItem('completedStations') || '[]');
-    let currentStation = null;
-
-    // Show station information
-    function showStationInfo(stationId) {
-      const station = STATIONS[stationId];
-      if (!station) return;
-
-      currentStation = stationId;
-
-      const modal = document.createElement('div');
-      modal.className = 'station-modal';
-      modal.innerHTML = `
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2>${station.name}</h2>
-            <button class="close-btn" onclick="closeStationModal()">&times;</button>
-          </div>
-          <div class="modal-body">
-            <p>${station.description}</p>
-            <div class="skills-section">
-              <h3>Skills You'll Learn:</h3>
-              <ul>
-                ${station.skills.map(skill => `<li>${skill}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="lessons-section">
-              <h3>Lessons:</h3>
-              <ul>
-                ${station.lessons.map(lesson => `<li>${lesson}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-          <div class="modal-actions">
-            <button class="btn btn-secondary" onclick="closeStationModal()">Close</button>
-            ${stationId !== 'finish' ? `<button class="btn btn-primary" onclick="startStation('${stationId}')">Start Learning!</button>` : ''}
-          </div>
-        </div>
-      `;
-
-      document.body.appendChild(modal);
-    }
-
-    // Close station modal
-    function closeStationModal() {
-      const modal = document.querySelector('.station-modal');
-      if (modal) {
-        modal.remove();
-      }
-    }
-
-    // Start a station
-    function startStation(stationId) {
-      closeStationModal();
-      
-      // Mark station as completed
-      if (!completedStations.includes(stationId)) {
-        completedStations.push(stationId);
-        localStorage.setItem('completedStations', JSON.stringify(completedStations));
-        updateProgress();
-      }
-
-      // Show success message
-      showNotification(`Starting ${STATIONS[stationId].name}!`, 'success');
-
-      // Here you would redirect to the actual lesson content
-      // For now, we'll just show a placeholder
-      setTimeout(() => {
-        alert(`${STATIONS[stationId].name} lessons coming soon! This is where the actual lesson content would be loaded.`);
-      }, 1000);
-    }
-
-    // Update progress indicator
-    function updateProgress() {
-      const progressElement = document.querySelector('.progress-indicator');
-      const completed = completedStations.length;
-      const total = 5; // 5 main stations (excluding finish)
-      progressElement.textContent = `Progress: ${completed}/${total} Stations Completed`;
-    }
-
-    // Show notification
-    function showNotification(message, type = 'info') {
-      const notification = document.createElement('div');
-      notification.className = `notification notification-${type}`;
-      notification.textContent = message;
-      
-      // Add notification styles
+    // Disable shimmer overlay from css/lesson_island.css which can cause scrollbars/jitter
+    (function(){
       const style = document.createElement('style');
       style.textContent = `
-        .notification {
-          position: fixed;
-          top: 20px;
-          right: 20px;
-          padding: 15px 20px;
-          border-radius: 8px;
-          color: white;
-          font-weight: 600;
-          z-index: 1001;
-          animation: slideIn 0.3s ease;
-        }
-        .notification-success {
-          background: #4CAF50;
-        }
-        .notification-info {
-          background: #2196F3;
-        }
-        .notification-error {
-          background: #F44336;
-        }
-        @keyframes slideIn {
-          from { transform: translateX(100%); opacity: 0; }
-          to { transform: translateX(0); opacity: 1; }
-        }
+        .lesson-island-container::before { display: none !important; animation: none !important; }
       `;
       document.head.appendChild(style);
-      
-      document.body.appendChild(notification);
-      
-      // Remove notification after 3 seconds
-      setTimeout(() => {
-        notification.remove();
-      }, 3000);
-    }
+    })();
 
-    // Initialize the page
-    function init() {
-      updateProgress();
+    // Load and display the user's custom avatar
+    function loadAvatar() {
+      const savedAvatarData = localStorage.getItem('avatarData');
+      console.log('Loading avatar data:', savedAvatarData);
       
-      // Add keyboard support
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
-          closeStationModal();
+      if (savedAvatarData) {
+        try {
+          const avatarData = JSON.parse(savedAvatarData);
+          console.log('Parsed avatar data:', avatarData);
+          
+          // Apply saved data to the PickBot layers
+          if (avatarData.color) {
+            document.getElementById('avatar-base').style.backgroundColor = avatarData.color;
+            console.log('Applied color:', avatarData.color);
+          }
+          if (avatarData.hands) {
+            const handsSrc = `images/Choice Elements/Hands/${avatarData.hands}`;
+            const handsElement = document.getElementById('layer-hands');
+            handsElement.src = handsSrc;
+            handsElement.style.display = 'block';
+            console.log('Applied hands:', handsSrc);
+          }
+          if (avatarData.eyes) {
+            const eyesSrc = `images/Choice Elements/Eyes/${avatarData.eyes}`;
+            const eyesElement = document.getElementById('layer-eyes');
+            eyesElement.src = eyesSrc;
+            eyesElement.style.display = 'block';
+            console.log('Applied eyes:', eyesSrc);
+          }
+          if (avatarData.mouth) {
+            const mouthSrc = `images/Choice Elements/Mouth/${avatarData.mouth}`;
+            const mouthElement = document.getElementById('layer-mouth');
+            mouthElement.src = mouthSrc;
+            mouthElement.style.display = 'block';
+            console.log('Applied mouth:', mouthSrc);
+          }
+          if (avatarData.accessories) {
+            const accessoriesSrc = `images/Choice Elements/Accessories/${avatarData.accessories}`;
+            const accessoriesElement = document.getElementById('layer-accessories');
+            accessoriesElement.src = accessoriesSrc;
+            accessoriesElement.style.display = 'block';
+            console.log('Applied accessories:', accessoriesSrc);
+          }
+        } catch (error) {
+          console.error('Error loading avatar data:', error);
         }
-      });
+      } else {
+        console.log('No avatar data found, using default PickBot');
+      }
     }
 
-    // Initialize when page loads
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
+    // Load avatar when page loads
+    document.addEventListener('DOMContentLoaded', loadAvatar);
+
+    // Create animated background elements
+    function createFloatingNotes() {
+      const notes = ['♪', '♫', '♬', '♩', '♭', '♯', '♮', '𝄢', '𝄡', '𝄞'];
+      const container = document.getElementById('floating-notes');
+      
+      function addNote() {
+        const note = document.createElement('div');
+        note.className = 'floating-note';
+        note.textContent = notes[Math.floor(Math.random() * notes.length)];
+        
+        // Random horizontal position
+        note.style.left = Math.random() * 100 + '%';
+        note.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        note.style.animationDelay = Math.random() * 5 + 's';
+        
+        container.appendChild(note);
+        
+        // Remove note after animation
+        setTimeout(() => {
+          if (note.parentNode) {
+            note.parentNode.removeChild(note);
+          }
+        }, 15000);
+      }
+      
+      // Add notes periodically
+      setInterval(addNote, 3000);
+      
+      // Add initial notes
+      for (let i = 0; i < 3; i++) {
+        setTimeout(addNote, i * 1000);
+      }
     }
+
+    function createStars() {
+      const container = document.getElementById('stars');
+      const starCount = 20;
+      
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        container.appendChild(star);
+      }
+    }
+
+    function createParticles() {
+      const container = document.getElementById('particles');
+      
+      function addParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        particle.style.animationDelay = Math.random() * 2 + 's';
+        
+        container.appendChild(particle);
+        
+        // Remove particle after animation
+        setTimeout(() => {
+          if (particle.parentNode) {
+            particle.parentNode.removeChild(particle);
+          }
+        }, 12000);
+      }
+      
+      // Add particles periodically
+      setInterval(addParticle, 2000);
+      
+      // Add initial particles
+      for (let i = 0; i < 5; i++) {
+        setTimeout(addParticle, i * 500);
+      }
+    }
+
+    // Initialize all background animations
+    document.addEventListener('DOMContentLoaded', () => {
+      createFloatingNotes();
+      createStars();
+      createParticles();
+    });
+
   </script>
+  <script src="js/mousetrail.js"></script>
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

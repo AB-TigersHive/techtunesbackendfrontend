@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes - Registration </title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
@@ -536,7 +537,7 @@
       </div>
 
       <div class="continue-section">
-        <button class="continue-btn" onclick="window.location.href='reg5.html'">Continue</button>
+        <button class="continue-btn" id="continue-btn" onclick="handleContinue()">Continue</button>
       </div>
     </div>
   </main>
@@ -560,6 +561,18 @@
       });
     });
 
+    // Handle continue with freemium parameter preservation
+    function handleContinue() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFreemium = urlParams.get('freemium') === 'true';
+      
+      if (isFreemium) {
+        window.location.href = 'reg5.html?freemium=true';
+      } else {
+        window.location.href = 'reg5.html';
+      }
+    }
+
     // Ensure continue button is only enabled when an option is selected
     const continueBtn = document.querySelector('.continue-btn');
     const radioButtons = document.querySelectorAll('input[name="skillLevel"]');
@@ -571,6 +584,10 @@
       radio.addEventListener('change', () => {
         continueBtn.style.opacity = '1';
         continueBtn.style.pointerEvents = 'auto';
+        
+        // Save skill level to localStorage
+        localStorage.setItem('onboarding.skillLevel', radio.value);
+        console.log('Skill level saved:', radio.value);
       });
     });
   </script>
@@ -615,5 +632,6 @@
 </div>
 <script src="js/chatbot.js"></script>
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tech Tunes • Login</title>
-
-  <!-- Utility CSS -->
-  <link rel="stylesheet" href="css/mousetrail.css">
+  <link rel="stylesheet" href="css/zoom-fix.css" />
+  <title>TechTunes • Login</title>
 
   <!-- Google Font -->
   <link
@@ -16,151 +14,996 @@
   
   <link rel="stylesheet" href="css/chatbot.css">
 
-  <!-- Global gradient + nav styles replaced with brick-wall bg -->
+  <!-- Clean Login CSS -->
   <style>
     :root {
       --white: #ffffff;
+      --black: #000000;
       --primary-purple: #d49efb;
-      --transition: 0.3s ease;
-      --border-radius: 6px;
-      --input-bg: rgba(255,255,255,0.1);
-      --input-placeholder: rgba(255,255,255,0.7);
+      --primary-purple-dark: #7c3aed;
+      --dark-bg: #0a0f0f;
+      --dark-card: rgba(10, 15, 15, 0.85);
+      --border-color: rgba(212, 158, 251, 0.3);
+      --text-light: rgba(255, 255, 255, 0.8);
+      --text-muted: rgba(255, 255, 255, 0.6);
+      --transition: all 0.3s ease;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
-    /* ensure full-viewport coverage */
-    html, body {
+    * {
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark-bg);
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    /* Background */
+    body {
+      background: url('images/Brick_Wall.png') center/cover no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Music Note Laser Effects */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
+      background: 
+        linear-gradient(45deg, transparent 30%, rgba(212, 158, 251, 0.2) 50%, transparent 70%),
+        linear-gradient(-45deg, transparent 30%, rgba(255, 105, 180, 0.2) 50%, transparent 70%),
+        linear-gradient(90deg, transparent 40%, rgba(138, 43, 226, 0.1) 50%, transparent 60%);
+      animation: musicLaser 6s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(212, 158, 251, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 60% 60%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+      animation: musicPulse 4s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes musicLaser {
+      0%, 100% { 
+        transform: translateX(-100%) rotate(45deg);
+        opacity: 0.3;
+      }
+      50% { 
+        transform: translateX(100%) rotate(45deg);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { 
+        opacity: 0.3;
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 0.8;
+        transform: scale(1.1);
+      }
+    }
+
+    /* Additional Music Note Effects */
+    .music-notes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .music-note {
+      position: absolute;
+      color: rgba(212, 158, 251, 0.8);
+      font-size: 3rem;
+      animation: floatNote 8s linear infinite;
+      text-shadow: 0 0 20px rgba(212, 158, 251, 0.5);
+      filter: drop-shadow(0 0 10px rgba(212, 158, 251, 0.3));
+    }
+
+    .music-note:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .music-note:nth-child(2) { left: 20%; animation-delay: 1s; }
+    .music-note:nth-child(3) { left: 35%; animation-delay: 2s; }
+    .music-note:nth-child(4) { left: 50%; animation-delay: 3s; }
+    .music-note:nth-child(5) { left: 65%; animation-delay: 4s; }
+    .music-note:nth-child(6) { left: 80%; animation-delay: 5s; }
+    .music-note:nth-child(7) { left: 95%; animation-delay: 6s; }
+    .music-note:nth-child(8) { left: 15%; animation-delay: 7s; }
+    .music-note:nth-child(9) { left: 40%; animation-delay: 8s; }
+    .music-note:nth-child(10) { left: 75%; animation-delay: 9s; }
+
+    @keyframes floatNote {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* No Navigation - Clean Design */
+
+    /* Main Container */
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Login Card */
+    .login-card {
+      background: rgba(10, 15, 15, 0.95);
+      backdrop-filter: blur(30px);
+      border-radius: 30px;
+      border: 3px solid var(--border-color);
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(212, 158, 251, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 4rem;
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 10;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(0.5deg); }
+    }
+
+    /* Logo Section */
+    .logo-section {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .logo-image {
+      width: 120px;
+      height: auto;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+      animation: logoGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { 
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 20px rgba(212, 158, 251, 0.3));
+      }
+      50% { 
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 30px rgba(212, 158, 251, 0.6));
+      }
+    }
+
+    .logo h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 1rem 0;
+      text-shadow: 
+        0 0 40px rgba(255, 255, 255, 1),
+        0 0 80px rgba(212, 158, 251, 1),
+        0 0 120px rgba(212, 158, 251, 0.8),
+        0 0 160px rgba(212, 158, 251, 0.6),
+        0 4px 20px rgba(0, 0, 0, 1);
+      background: linear-gradient(135deg, #ffffff, #d49efb, #ffffff, #8b5cf6, #ff6b9d);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .logo p {
+      font-size: 1.2rem;
+      color: #ff6b9d !important;
+      margin: 0;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 30px rgba(255, 107, 157, 1),
+        0 0 50px rgba(255, 107, 157, 0.9),
+        0 0 70px rgba(255, 107, 157, 0.7),
+        0 0 90px rgba(255, 107, 157, 0.5);
+      animation: textFade 2s ease-in-out infinite alternate;
+      font-weight: 700;
+    }
+
+    @keyframes textFade {
+      0% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+
+    /* Account Type Selection */
+    .account-type-selection {
+      margin-bottom: 2rem;
+    }
+
+    .account-type-selection h3 {
+      color: #ff6b9d !important;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 30px rgba(255, 107, 157, 1),
+        0 0 50px rgba(255, 107, 157, 0.9),
+        0 0 70px rgba(255, 107, 157, 0.7),
+        0 0 90px rgba(255, 107, 157, 0.5);
+      animation: titlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .account-types {
+      display: flex;
+      gap: 1.5rem;
+      flex-direction: column;
+    }
+
+
+    .account-type-btn {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      border: 3px solid rgba(212, 158, 251, 0.3);
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: left;
+      width: 100%;
+      position: relative;
       overflow: hidden;
     }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-
-      /* brick-wall backdrop */
-      background: url('images/Brick_Wall.png') center/cover no-repeat;
-
-      /* optional subtle “wave” animation */
-      animation: wave 8s ease-in-out infinite;
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 4rem;
-      color: var(--white);
-    }
-
-    @keyframes wave {
-      0%,100% { background-position: 50% 45%; }
-      50%     { background-position: 50% 55%; }
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      padding: 0;
-      margin: 0 0 2rem;
-    }
-    nav ul li a {
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 500;
-      position: relative;
-      transition: var(--transition);
-    }
-    nav ul li a::after {
+    .account-type-btn::before {
       content: '';
       position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0; height: 2px;
-      background: var(--white);
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 158, 251, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .account-type-btn:hover::before {
+      left: 100%;
+    }
+
+    .account-type-btn:hover {
+      border-color: var(--primary-purple);
+      background: rgba(212, 158, 251, 0.15);
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 
+        0 10px 30px rgba(212, 158, 251, 0.3),
+        0 0 0 1px rgba(212, 158, 251, 0.2);
+    }
+
+    .account-type-btn.selected {
+      border-color: var(--primary-purple);
+      background: rgba(212, 158, 251, 0.25);
+      box-shadow: 
+        0 0 30px rgba(212, 158, 251, 0.4),
+        0 0 0 2px rgba(212, 158, 251, 0.3);
+      transform: scale(1.02);
+    }
+
+    .account-icon {
+      font-size: 3rem;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(212, 158, 251, 0.3), rgba(212, 158, 251, 0.1));
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: iconPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .account-info h4 {
+      margin: 0 0 0.8rem 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 25px rgba(255, 255, 255, 0.8),
+        0 0 40px rgba(212, 158, 251, 0.7),
+        0 0 60px rgba(212, 158, 251, 0.5);
+    }
+
+    .account-info p {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffffff;
+      line-height: 1.5;
+      font-weight: 500;
+      text-shadow: 
+        0 1px 8px rgba(0, 0, 0, 1),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 35px rgba(212, 158, 251, 0.6);
+    }
+
+    /* Form Header */
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 2px solid rgba(212, 158, 251, 0.3);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-shadow: 
+        0 1px 8px rgba(0, 0, 0, 1),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 35px rgba(212, 158, 251, 0.6);
+    }
+
+    .back-btn:hover {
+      border-color: var(--primary-purple);
+      background: rgba(212, 158, 251, 0.1);
+    }
+
+    #form-title {
+      color: #ffffff;
+      margin: 0;
+      font-size: 1.2rem;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 30px rgba(255, 255, 255, 0.9),
+        0 0 50px rgba(212, 158, 251, 0.8),
+        0 0 70px rgba(212, 158, 251, 0.6);
+      font-weight: 700;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 25px rgba(255, 255, 255, 0.8),
+        0 0 40px rgba(212, 158, 251, 0.7),
+        0 0 60px rgba(212, 158, 251, 0.5);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 1.5rem;
+      border: 3px solid rgba(212, 158, 251, 0.5);
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      outline: none;
+      position: relative;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary-purple);
+      box-shadow: 
+        0 0 0 4px rgba(212, 158, 251, 0.3),
+        0 0 20px rgba(212, 158, 251, 0.2);
+      background: rgba(0, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+    }
+
+    /* Password Toggle */
+    .password-group {
+      position: relative;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.2rem;
       transition: var(--transition);
     }
-    nav ul li a:hover::after {
-      width: 100%;
+
+    .password-toggle:hover {
+      color: var(--primary-purple);
     }
 
-    /* center your login card */
-    #login-container {
-      background: rgba(0,0,0,0.6);
-      padding: 2rem;
-      border-radius: var(--border-radius);
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      max-width: 400px;
-      width: 90%;
+    /* Form Options */
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem 0;
     }
-    #login-container h1 {
-      margin-top: 0;
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ffffff;
+      font-size: 0.9rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
-    #login-form {
+
+    .remember-me input {
+      width: auto;
+      margin: 0;
+    }
+
+    .forgot-password {
+      color: var(--primary-purple);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .forgot-password:hover {
+      color: var(--primary-purple-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 1.5rem;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-purple), var(--primary-purple-dark), #8b5cf6);
+      background-size: 200% 200%;
+      color: var(--white);
+      animation: gradientMove 3s ease infinite;
+      box-shadow: 
+        0 8px 25px rgba(212, 158, 251, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 
+        0 15px 35px rgba(212, 158, 251, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 3px solid rgba(212, 158, 251, 0.5);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 158, 251, 0.15);
+      border-color: var(--primary-purple);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 158, 251, 0.3);
+    }
+
+    /* Divider */
+    .divider {
+      position: relative;
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .divider span {
+      background: rgba(10, 15, 15, 0.95);
+      color: #ffffff;
+      padding: 0 1rem;
+      font-size: 0.9rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Social Login */
+    .social-login {
       display: flex;
       flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border: 3px solid rgba(212, 158, 251, 0.5);
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 158, 251, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .social-btn:hover::before {
+      left: 100%;
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary-purple);
+      background: rgba(212, 158, 251, 0.15);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(212, 158, 251, 0.3);
+    }
+
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .social-btn:hover .social-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Sign Up Link */
+    .signup-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .signup-link p {
+      color: #ffffff;
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-shadow: 
+        0 2px 12px rgba(0, 0, 0, 1),
+        0 0 25px rgba(255, 255, 255, 0.8),
+        0 0 40px rgba(212, 158, 251, 0.7),
+        0 0 60px rgba(212, 158, 251, 0.5);
+    }
+
+    .signup-link a {
+      color: var(--primary-purple);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .signup-link a:hover {
+      color: var(--primary-purple-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .login-container {
+        padding: 1rem;
+      }
+
+      .login-card {
+        padding: 2rem;
+      }
+
+      .logo h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 1.5rem;
+      }
+
+      .logo h1 {
+        font-size: 1.75rem;
+      }
+
+      .logo-image {
+        width: 60px;
+      }
+    }
+
+    /* Custom Alert Modal Styles */
+    .alert-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      backdrop-filter: blur(10px);
+    }
+
+    .alert-modal-content {
+      background: rgba(10, 15, 15, 0.95);
+      border: 3px solid rgba(212, 158, 251, 0.5);
+      border-radius: 20px;
+      padding: 0;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(212, 158, 251, 0.2);
+      animation: alertSlideIn 0.3s ease;
+    }
+
+    @keyframes alertSlideIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .alert-modal-header {
+      padding: 1.5rem 1.5rem 1rem 1.5rem;
+      border-bottom: 1px solid rgba(212, 158, 251, 0.2);
+      display: flex;
+      align-items: center;
       gap: 1rem;
     }
-    #login-form label {
-      font-weight: 600;
+
+    .alert-icon {
+      font-size: 2rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 158, 251, 0.2);
+      border-radius: 50%;
     }
-    #login-form input {
-      width: 100%;
-      padding: 0.5rem;
-      border: 2px solid var(--white);
-      border-radius: var(--border-radius);
-      background: var(--input-bg);
-      color: var(--white);
+
+    .alert-modal-header h3 {
+      margin: 0;
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-shadow: 
+        0 2px 8px rgba(0, 0, 0, 1),
+        0 0 20px rgba(255, 255, 255, 0.6);
+    }
+
+    .alert-modal-body {
+      padding: 1.5rem;
+    }
+
+    .alert-modal-body p {
+      margin: 0;
+      color: #ffffff;
+      line-height: 1.5;
       font-size: 1rem;
+      text-shadow: 
+        0 1px 4px rgba(0, 0, 0, 1),
+        0 0 15px rgba(255, 255, 255, 0.4);
     }
-    #login-form input::placeholder {
-      color: var(--input-placeholder);
+
+    .alert-modal-actions {
+      padding: 1rem 1.5rem 1.5rem 1.5rem;
+      display: flex;
+      justify-content: center;
     }
-    #login-form button {
-      padding: 0.5rem;
+
+    .alert-btn {
+      padding: 0.75rem 2rem;
       border: none;
-      border-radius: var(--border-radius);
-      background: var(--primary-purple);
-      color: var(--white);
+      border-radius: 10px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background var(--transition);
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
-    #login-form button:hover {
-      background: #c88de7;
+
+    .alert-btn-primary {
+      background: linear-gradient(135deg, #d49efb, #8b5cf6);
+      color: #ffffff;
+      box-shadow: 
+        0 4px 15px rgba(212, 158, 251, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .alert-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 6px 20px rgba(212, 158, 251, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .alert-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Alert Type Styles */
+    .alert-modal-content.error {
+      border-color: rgba(255, 107, 107, 0.5);
+    }
+
+    .alert-modal-content.error .alert-icon {
+      background: rgba(255, 107, 107, 0.2);
+    }
+
+    .alert-modal-content.success {
+      border-color: rgba(76, 175, 80, 0.5);
+    }
+
+    .alert-modal-content.success .alert-icon {
+      background: rgba(76, 175, 80, 0.2);
+    }
+
+    .alert-modal-content.info {
+      border-color: rgba(33, 150, 243, 0.5);
+    }
+
+    .alert-modal-content.info .alert-icon {
+      background: rgba(33, 150, 243, 0.2);
     }
   </style>
-
-  <!-- Page-specific CSS -->
-  <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
+  <!-- Music Note Effects -->
+  <div class="music-notes">
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♬</div>
+    <div class="music-note">♩</div>
+    <div class="music-note">♪</div>
+    <div class="music-note">♫</div>
+    <div class="music-note">♪</div>
+  </div>
 
-  <!-- Nav -->
-  <nav>
-    <ul>
-      <li><a href="homepage.html">Home</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a href="profile.html">Profile</a></li>
-    </ul>
-  </nav>
+  <!-- Custom Alert Modal -->
+  <div id="custom-alert-modal" class="alert-modal-overlay" style="display: none;">
+    <div class="alert-modal-content">
+      <div class="alert-modal-header">
+        <div class="alert-icon" id="alert-icon">⚠️</div>
+        <h3 id="alert-title">Alert</h3>
+      </div>
+      <div class="alert-modal-body">
+        <p id="alert-message">This is a custom alert message.</p>
+      </div>
+      <div class="alert-modal-actions">
+        <button id="alert-ok-btn" class="alert-btn alert-btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Login Card -->
-  <main id="login-container">
-    <h1>Login</h1>
-    <form id="login-form">
-      <label for="login-user">Username or Email:</label>
-      <input type="text" id="login-user" placeholder="Enter your username" required>
+  <!-- Login Container -->
+  <div class="login-container">
+    <div class="login-card">
+      <!-- Logo -->
+      <div class="logo-section">
+        <img src="images/TECHTUNESLOGO.png" alt="TechTunes" class="logo-image">
+        <
+      </div>
 
-      <label for="login-pass">Password:</label>
-      <input type="password" id="login-pass" placeholder="Enter your password" required>
+      <!-- Account Type Selection -->
+      <div class="account-type-selection" id="account-type-selection">
+        <h3>Select Account Type</h3>
+        <div class="account-types">
+          <button class="account-type-btn" data-type="user">
+            <div class="account-icon">👤</div>
+            <div class="account-info">
+              <h4>User Account</h4>
+              <p>Access lessons, tuner, and profile features</p>
+            </div>
+          </button>
+          <button class="account-type-btn" data-type="admin">
+            <div class="account-icon">⚙️</div>
+            <div class="account-info">
+              <h4>Admin Account</h4>
+              <p>Manage users, content, and system settings</p>
+            </div>
+          </button>
+        </div>
+      </div>
 
-      <button type="submit">Log In</button>
+      <!-- Login Form -->
+      <form id="login-form" style="display: none;">
+        <div class="form-header">
+          <button type="button" class="back-btn" id="back-btn">← Back</button>
+          <h3 id="form-title">User Login</h3>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-group">
+            <input type="password" id="password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" id="password-toggle">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
+          <a href="password-reset.html" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign In</button>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <div class="social-login">
+          <button type="button" class="social-btn" id="google-login">
+            <svg class="social-icon" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <button type="button" class="social-btn" id="facebook-login">
+            <svg class="social-icon" viewBox="0 0 24 24">
+              <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Continue with Facebook
+          </button>
+
+          <button type="button" class="social-btn" id="apple-login">
+            <svg class="social-icon" viewBox="0 0 24 24">
+              <path fill="#000000" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            Continue with Apple
+          </button>
+        </div>
+
+        <div class="signup-link">
+          <p>Don't have an account? <a href="#" id="show-register">Sign up</a></p>
+        </div>
     </form>
-  </main>
-
-  <!-- Page scripts -->
-  <script src="js/login.js"></script>
-  <script src="js/mousetrail.js"></script>
+    </div>
+  </div>
 
    <!-- PickBot Chatbot -->
 <div class="pickbot-chatbot">
@@ -198,7 +1041,208 @@
         </div>
     </div>
 </div>
-<script src="js/chatbot.js"></script>
 
+  <!-- Scripts -->
+<script src="js/chatbot.js"></script>
+  <script src="js/mousetrail.js"></script>
+  <script>
+    // Custom Alert Function
+    function showCustomAlert(message, type = 'info') {
+      const modal = document.getElementById('custom-alert-modal');
+      const icon = document.getElementById('alert-icon');
+      const title = document.getElementById('alert-title');
+      const messageEl = document.getElementById('alert-message');
+      const content = modal.querySelector('.alert-modal-content');
+      
+      // Set message
+      messageEl.textContent = message;
+      
+      // Set type-specific content
+      switch(type) {
+        case 'error':
+          icon.textContent = '❌';
+          title.textContent = 'Error';
+          content.className = 'alert-modal-content error';
+          break;
+        case 'success':
+          icon.textContent = '✅';
+          title.textContent = 'Success';
+          content.className = 'alert-modal-content success';
+          break;
+        case 'info':
+        default:
+          icon.textContent = 'ℹ️';
+          title.textContent = 'Information';
+          content.className = 'alert-modal-content info';
+          break;
+      }
+      
+      // Show modal
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      
+      // Auto-hide after 3 seconds for success messages
+      if (type === 'success') {
+        setTimeout(() => {
+          hideCustomAlert();
+        }, 3000);
+      }
+    }
+    
+    function hideCustomAlert() {
+      const modal = document.getElementById('custom-alert-modal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Enhanced login functionality with account type selection
+    document.addEventListener('DOMContentLoaded', function() {
+      const accountTypeSelection = document.getElementById('account-type-selection');
+      const loginForm = document.getElementById('login-form');
+      const formTitle = document.getElementById('form-title');
+      const backBtn = document.getElementById('back-btn');
+      const passwordToggle = document.getElementById('password-toggle');
+      const passwordInput = document.getElementById('password');
+      
+      let selectedAccountType = 'user';
+
+      // Account type selection
+      document.querySelectorAll('.account-type-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Remove selected class from all buttons
+          document.querySelectorAll('.account-type-btn').forEach(b => b.classList.remove('selected'));
+          
+          // Add selected class to clicked button
+          this.classList.add('selected');
+          
+          // Get account type
+          selectedAccountType = this.getAttribute('data-type');
+          
+          
+          // Update form title
+          formTitle.textContent = selectedAccountType === 'admin' ? 'Admin Login' : 'User Login';
+          
+          // Show login form with animation
+          accountTypeSelection.style.display = 'none';
+          loginForm.style.display = 'block';
+          loginForm.style.opacity = '0';
+          loginForm.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            loginForm.style.transition = 'all 0.3s ease';
+            loginForm.style.opacity = '1';
+            loginForm.style.transform = 'translateY(0)';
+          }, 10);
+        });
+      });
+
+      // Back button
+      backBtn.addEventListener('click', function() {
+        loginForm.style.opacity = '0';
+        loginForm.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          loginForm.style.display = 'none';
+          accountTypeSelection.style.display = 'block';
+          accountTypeSelection.style.opacity = '0';
+          accountTypeSelection.style.transform = 'translateY(20px)';
+          
+          setTimeout(() => {
+            accountTypeSelection.style.transition = 'all 0.3s ease';
+            accountTypeSelection.style.opacity = '1';
+            accountTypeSelection.style.transform = 'translateY(0)';
+          }, 10);
+        }, 300);
+      });
+
+      // Password toggle
+      passwordToggle.addEventListener('click', function() {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        passwordToggle.textContent = type === 'password' ? '👁️' : '🙈';
+      });
+
+      // Form submission
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const remember = document.getElementById('remember').checked;
+
+        if (!email || !password) {
+          showCustomAlert('Please fill in all fields', 'error');
+          return;
+        }
+
+        // Simple validation
+        if (!email.includes('@')) {
+          showCustomAlert('Please enter a valid email address', 'error');
+          return;
+        }
+
+        // Simulate login based on account type
+        const userData = {
+          email: email,
+          name: email.split('@')[0],
+          accountType: selectedAccountType,
+          loginTime: new Date().toISOString(),
+          remember: remember
+        };
+
+        if (remember) {
+          localStorage.setItem('techtunes_user', JSON.stringify(userData));
+        } else {
+          sessionStorage.setItem('techtunes_user', JSON.stringify(userData));
+        }
+
+        // Redirect based on account type
+        if (selectedAccountType === 'admin') {
+          showCustomAlert('Admin login successful! Redirecting to admin panel...', 'success');
+          setTimeout(() => {
+            window.location.href = 'admin.html';
+          }, 2000);
+        } else {
+          showCustomAlert('User login successful! Welcome back!', 'success');
+          setTimeout(() => {
+            window.location.href = 'homepage.html';
+          }, 2000);
+        }
+      });
+
+      // Social login buttons
+      document.getElementById('google-login').addEventListener('click', function() {
+        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Google login would be implemented here`, 'info');
+      });
+
+      document.getElementById('facebook-login').addEventListener('click', function() {
+        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Facebook login would be implemented here`, 'info');
+      });
+
+      document.getElementById('apple-login').addEventListener('click', function() {
+        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Apple login would be implemented here`, 'info');
+      });
+
+      // Sign up link
+      document.getElementById('show-register').addEventListener('click', function(e) {
+        e.preventDefault();
+        showCustomAlert('Redirecting to registration...', 'info');
+        setTimeout(() => {
+          window.location.href = 'reg1.html';
+        }, 1500);
+      });
+
+      // Custom alert OK button
+      document.getElementById('alert-ok-btn').addEventListener('click', hideCustomAlert);
+      
+      // Close modal when clicking overlay
+      document.getElementById('custom-alert-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          hideCustomAlert();
+        }
+      });
+    });
+  </script>
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>TechTunes • Guitar Lesson Island</title>
 
   <!-- Utility CSS -->
@@ -156,6 +157,31 @@
     .difficulty-path:hover {
       transform: scale(1.05);
       filter: drop-shadow(0 0 15px rgba(255,255,255,0.6));
+    }
+
+    /* Locked Path Styles */
+    .difficulty-path.locked {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+      filter: grayscale(0.8) brightness(0.6);
+    }
+
+    .difficulty-path.locked:hover {
+      transform: none;
+      filter: grayscale(0.8) brightness(0.6);
+    }
+
+    .difficulty-path.locked::after {
+      content: '🔒';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+      z-index: 10;
     }
 
     /* ─── Wave Animation for Paths ─── */
@@ -454,6 +480,7 @@
   <!-- Guitar Lesson Island Heading -->
   <div class="lesson-heading">
     <h1>GUITAR LESSON ISLAND</h1>
+    <div id="skill-level-indicator" style="margin-top: 10px; color: #d49efb; font-size: 14px; font-weight: 600;"></div>
   </div>
 
   <!-- Main Lesson Island Container -->
@@ -463,10 +490,10 @@
     <div class="guitar-sign" onclick="showGuitarInfo()"></div>
 
     <!-- Difficulty Paths -->
-    <div class="difficulty-path beginner-path" onclick="selectDifficulty('beginner')"></div>
-    <div class="difficulty-path medium-path" onclick="selectDifficulty('medium')"></div>
-    <div class="difficulty-path hard-path" onclick="selectDifficulty('hard')"></div>
-    <div class="difficulty-path expert-path" onclick="selectDifficulty('expert')"></div>
+    <div class="difficulty-path beginner-path" data-difficulty="easy" onclick="selectDifficulty('beginner')"></div>
+    <div class="difficulty-path medium-path" data-difficulty="medium" onclick="selectDifficulty('medium')"></div>
+    <div class="difficulty-path hard-path" data-difficulty="hard" onclick="selectDifficulty('hard')"></div>
+    <div class="difficulty-path expert-path" data-difficulty="expert" onclick="selectDifficulty('expert')"></div>
 
     <!-- Difficulty Signs -->
     <div class="difficulty-sign beginner-sign" onclick="selectDifficulty('beginner')"></div>
@@ -493,6 +520,31 @@
       document.head.appendChild(style);
     })();
 
+    function showLockedMessage(difficulty) {
+      const difficultyNames = {
+        'easy': 'Beginner',
+        'medium': 'Intermediate', 
+        'hard': 'Advanced',
+        'expert': 'Expert'
+      };
+      
+      const skillLevel = localStorage.getItem('user.skillLevel') || 'never';
+      const skillNames = {
+        'never': 'Beginner',
+        'chords': 'Intermediate',
+        'songs': 'Advanced', 
+        'advanced': 'Expert'
+      };
+      
+      const currentSkill = skillNames[skillLevel] || 'Beginner';
+      const targetDifficulty = difficultyNames[difficulty] || difficulty;
+      
+      alert(`🔒 ${targetDifficulty} Path Locked!\n\nYou're currently at ${currentSkill} level.\nComplete more lessons to unlock the ${targetDifficulty} path!`);
+    }
+
   </script>
+  <script src="js/mousetrail.js"></script>
+  <script src="js/difficulty-system.js"></script>
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

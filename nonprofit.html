@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
+  <title>Tech Tunes • Choose Your Nonprofit</title>
+
+  <!-- Utility CSS -->
+  <link rel="stylesheet" href="css/mousetrail.css">
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="css/profile.css">
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Nonprofit Selection Page Styles */
+    .nonprofit-container {
+      width: 90%;
+      max-width: 600px;
+      padding: 2rem;
+      background: rgba(10, 15, 15, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .nonprofit-container h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d49efb, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .nonprofit-subtitle {
+      color: #d49efb;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .nonprofit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .nonprofit-option {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nonprofit-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .nonprofit-card {
+      background: linear-gradient(135deg, rgba(212, 158, 251, 0.1), rgba(212, 158, 251, 0.05));
+      border: 2px solid rgba(212, 158, 251, 0.3);
+      border-radius: 15px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .nonprofit-option:hover .nonprofit-card {
+      transform: translateY(-5px);
+      border-color: rgba(212, 158, 251, 0.5);
+      box-shadow: 0 10px 25px rgba(212, 158, 251, 0.2);
+    }
+
+    .nonprofit-option input[type="radio"]:checked + .nonprofit-card {
+      background: linear-gradient(135deg, rgba(212, 158, 251, 0.3), rgba(212, 158, 251, 0.2));
+      border-color: #d49efb;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(212, 158, 251, 0.4);
+    }
+
+    .nonprofit-option input[type="radio"]:checked + .nonprofit-card::before {
+      content: '✓';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d49efb;
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .nonprofit-logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #d49efb, #a05ee6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .nonprofit-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .nonprofit-description {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+    }
+
+    .nonprofit-impact {
+      font-size: 0.8rem;
+      color: #d49efb;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-actions {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .form-actions button {
+      margin: 0 0.5rem;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .continue-btn {
+      background: linear-gradient(135deg, #d49efb, #a05ee6);
+      color: white;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 158, 251, 0.4);
+    }
+
+    .continue-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .skip-btn {
+      background: transparent;
+      color: #d49efb;
+      border: 2px solid rgba(212, 158, 251, 0.3);
+    }
+
+    .skip-btn:hover {
+      background: rgba(212, 158, 251, 0.1);
+    }
+
+    .selected-nonprofit {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(212, 158, 251, 0.1);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 158, 251, 0.3);
+    }
+
+    .selected-nonprofit h4 {
+      color: #d49efb;
+      margin-bottom: 0.5rem;
+    }
+
+    .selected-nonprofit p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <main class="nonprofit-container">
+    <h1>Choose Your Nonprofit</h1>
+    <p class="nonprofit-subtitle">Select the organization you'd like to support with your premium subscription</p>
+    
+    <form class="nonprofit-form" id="nonprofit-form">
+      <div class="nonprofit-grid">
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="music-education" id="music-education">
+          <label for="music-education" class="nonprofit-card">
+            <div class="nonprofit-logo">🎵</div>
+            <div class="nonprofit-name">Music Education Foundation</div>
+            <div class="nonprofit-description">Providing music education to underserved communities and schools</div>
+            <div class="nonprofit-impact">Supporting 50,000+ students</div>
+          </label>
+        </div>
+
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="youth-arts" id="youth-arts">
+          <label for="youth-arts" class="nonprofit-card">
+            <div class="nonprofit-logo">🎭</div>
+            <div class="nonprofit-name">Youth Arts Initiative</div>
+            <div class="nonprofit-description">Empowering young artists through creative programs and mentorship</div>
+            <div class="nonprofit-impact">Mentoring 25,000+ youth</div>
+          </label>
+        </div>
+
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="community-music" id="community-music">
+          <label for="community-music" class="nonprofit-card">
+            <div class="nonprofit-logo">🏘️</div>
+            <div class="nonprofit-name">Community Music Centers</div>
+            <div class="nonprofit-description">Building music communities and providing instruments to families in need</div>
+            <div class="nonprofit-impact">Serving 100+ communities</div>
+          </label>
+        </div>
+
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="music-therapy" id="music-therapy">
+          <label for="music-therapy" class="nonprofit-card">
+            <div class="nonprofit-logo">💚</div>
+            <div class="nonprofit-name">Music Therapy Alliance</div>
+            <div class="nonprofit-description">Using music as healing therapy for mental health and rehabilitation</div>
+            <div class="nonprofit-impact">Helping 15,000+ patients</div>
+          </label>
+        </div>
+
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="global-music" id="global-music">
+          <label for="global-music" class="nonprofit-card">
+            <div class="nonprofit-logo">🌍</div>
+            <div class="nonprofit-name">Global Music Exchange</div>
+            <div class="nonprofit-description">Connecting musicians worldwide and preserving cultural music traditions</div>
+            <div class="nonprofit-impact">Connecting 200+ countries</div>
+          </label>
+        </div>
+
+        <div class="nonprofit-option">
+          <input type="radio" name="nonprofit" value="music-accessibility" id="music-accessibility">
+          <label for="music-accessibility" class="nonprofit-card">
+            <div class="nonprofit-logo">♿</div>
+            <div class="nonprofit-name">Music Accessibility Project</div>
+            <div class="nonprofit-description">Making music education accessible to people with disabilities</div>
+            <div class="nonprofit-impact">Supporting 10,000+ individuals</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="selected-nonprofit" id="selected-nonprofit" style="display: none;">
+        <h4>Selected Organization:</h4>
+        <p id="selected-nonprofit-name"></p>
+        <p id="selected-nonprofit-description"></p>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="skip-btn" onclick="skipNonprofit()">Skip for now</button>
+        <button type="submit" class="continue-btn" id="continue-btn" disabled>Continue</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Mousetrail Utility -->
+  <script src="js/mousetrail.js"></script>
+  <script src="js/zoom-handler.js"></script>
+  
+  <script>
+    const nonprofitForm = document.getElementById('nonprofit-form');
+    const continueBtn = document.getElementById('continue-btn');
+    const selectedNonprofit = document.getElementById('selected-nonprofit');
+    const selectedName = document.getElementById('selected-nonprofit-name');
+    const selectedDescription = document.getElementById('selected-nonprofit-description');
+
+    // Nonprofit data
+    const nonprofitData = {
+      'music-education': {
+        name: 'Music Education Foundation',
+        description: 'Providing music education to underserved communities and schools'
+      },
+      'youth-arts': {
+        name: 'Youth Arts Initiative',
+        description: 'Empowering young artists through creative programs and mentorship'
+      },
+      'community-music': {
+        name: 'Community Music Centers',
+        description: 'Building music communities and providing instruments to families in need'
+      },
+      'music-therapy': {
+        name: 'Music Therapy Alliance',
+        description: 'Using music as healing therapy for mental health and rehabilitation'
+      },
+      'global-music': {
+        name: 'Global Music Exchange',
+        description: 'Connecting musicians worldwide and preserving cultural music traditions'
+      },
+      'music-accessibility': {
+        name: 'Music Accessibility Project',
+        description: 'Making music education accessible to people with disabilities'
+      }
+    };
+
+    // Handle nonprofit selection
+    document.querySelectorAll('input[name="nonprofit"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        if (this.checked) {
+          const nonprofit = nonprofitData[this.value];
+          selectedName.textContent = nonprofit.name;
+          selectedDescription.textContent = nonprofit.description;
+          selectedNonprofit.style.display = 'block';
+          continueBtn.disabled = false;
+        }
+      });
+    });
+
+    // Form submission
+    nonprofitForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const selectedRadio = document.querySelector('input[name="nonprofit"]:checked');
+      if (selectedRadio) {
+        const nonprofit = nonprofitData[selectedRadio.value];
+        
+        // Store nonprofit choice
+        localStorage.setItem('selectedNonprofit', JSON.stringify({
+          id: selectedRadio.value,
+          name: nonprofit.name,
+          description: nonprofit.description
+        }));
+        
+        // Show success animation
+        continueBtn.textContent = 'Creating Account...';
+        continueBtn.disabled = true;
+        
+        // Redirect to username creation
+        setTimeout(() => {
+          window.location.href = 'username.html';
+        }, 1500);
+      }
+    });
+
+    function skipNonprofit() {
+      // Store empty nonprofit choice
+      localStorage.setItem('selectedNonprofit', JSON.stringify({
+        id: 'none',
+        name: 'No organization selected',
+        description: 'You can change this later in your profile'
+      }));
+      
+      // Redirect to username creation
+      window.location.href = 'username.html';
+    }
+
+    // Check if user has already completed this step
+    window.addEventListener('load', function() {
+      const existingNonprofit = localStorage.getItem('selectedNonprofit');
+      if (existingNonprofit) {
+        // User already has a nonprofit, redirect to homepage
+        window.location.href = 'homepage.html';
+      }
+    });
+  </script>
+</body>
+</html>

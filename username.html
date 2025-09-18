@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
+  <title>Tech Tunes • Create Username</title>
+
+  <!-- Utility CSS -->
+  <link rel="stylesheet" href="css/mousetrail.css">
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="css/profile.css">
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Username Creation Page Styles */
+    .username-container {
+      width: 90%;
+      max-width: 480px;
+      padding: 2rem;
+      background: rgba(10, 15, 15, 0.85);
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .username-container h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d49efb, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .username-form {
+      text-align: center;
+    }
+
+    .username-form label {
+      display: block;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #d49efb;
+      font-size: 1.2rem;
+    }
+
+    .username-form input {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto 1rem;
+      display: block;
+      padding: 1rem;
+      border: 2px solid rgba(212, 158, 251, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .username-form input:focus {
+      outline: none;
+      border-color: #d49efb;
+      box-shadow: 0 0 10px rgba(212, 158, 251, 0.3);
+    }
+
+    .username-form input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .username-suggestions {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 158, 251, 0.2);
+    }
+
+    .username-suggestions h3 {
+      color: #d49efb;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .suggestion-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .suggestion-tag {
+      background: rgba(212, 158, 251, 0.2);
+      color: #d49efb;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212, 158, 251, 0.3);
+      font-size: 0.9rem;
+    }
+
+    .suggestion-tag:hover {
+      background: rgba(212, 158, 251, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .form-actions {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .form-actions button {
+      margin: 0 0.5rem;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .continue-btn {
+      background: linear-gradient(135deg, #d49efb, #a05ee6);
+      color: white;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 158, 251, 0.4);
+    }
+
+    .continue-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .skip-btn {
+      background: transparent;
+      color: #d49efb;
+      border: 2px solid rgba(212, 158, 251, 0.3);
+    }
+
+    .skip-btn:hover {
+      background: rgba(212, 158, 251, 0.1);
+    }
+
+    .username-preview {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 158, 251, 0.2);
+    }
+
+    .username-preview h4 {
+      color: #d49efb;
+      margin-bottom: 0.5rem;
+    }
+
+    .username-display {
+      font-size: 1.2rem;
+      color: white;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <main class="username-container">
+    <h1>Create Your Username</h1>
+    
+    <form class="username-form" id="username-form">
+      <label for="username">Choose a unique username:</label>
+      <input 
+        type="text" 
+        id="username" 
+        placeholder="Enter your username" 
+        required
+        maxlength="20"
+        pattern="[a-zA-Z0-9_]+"
+        title="Username can only contain letters, numbers, and underscores"
+      >
+      
+      <div class="username-preview" id="username-preview" style="display: none;">
+        <h4>Preview:</h4>
+        <div class="username-display" id="username-display"></div>
+      </div>
+
+      <div class="username-suggestions">
+        <h3>Need inspiration? Try these:</h3>
+        <div class="suggestion-tags">
+          <span class="suggestion-tag" onclick="setUsername('RockStar')">RockStar</span>
+          <span class="suggestion-tag" onclick="setUsername('MusicLover')">MusicLover</span>
+          <span class="suggestion-tag" onclick="setUsername('GuitarHero')">GuitarHero</span>
+          <span class="suggestion-tag" onclick="setUsername('MelodyMaker')">MelodyMaker</span>
+          <span class="suggestion-tag" onclick="setUsername('BeatMaster')">BeatMaster</span>
+          <span class="suggestion-tag" onclick="setUsername('TuneChaser')">TuneChaser</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="skip-btn" onclick="skipUsername()">Skip for now</button>
+        <button type="submit" class="continue-btn" id="continue-btn" disabled>Continue</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Mousetrail Utility -->
+  <script src="js/mousetrail.js"></script>
+  <script src="js/zoom-handler.js"></script>
+  
+  <script>
+    const usernameInput = document.getElementById('username');
+    const continueBtn = document.getElementById('continue-btn');
+    const usernamePreview = document.getElementById('username-preview');
+    const usernameDisplay = document.getElementById('username-display');
+
+    // Real-time validation and preview
+    usernameInput.addEventListener('input', function() {
+      const username = this.value.trim();
+      
+      // Show/hide preview
+      if (username.length > 0) {
+        usernamePreview.style.display = 'block';
+        usernameDisplay.textContent = '@' + username;
+      } else {
+        usernamePreview.style.display = 'none';
+      }
+      
+      // Validate username
+      const isValid = validateUsername(username);
+      continueBtn.disabled = !isValid;
+      
+      // Visual feedback
+      if (username.length > 0) {
+        if (isValid) {
+          this.style.borderColor = '#4CAF50';
+          this.style.boxShadow = '0 0 10px rgba(76, 175, 80, 0.3)';
+        } else {
+          this.style.borderColor = '#f44336';
+          this.style.boxShadow = '0 0 10px rgba(244, 67, 54, 0.3)';
+        }
+      } else {
+        this.style.borderColor = 'rgba(212, 158, 251, 0.3)';
+        this.style.boxShadow = 'none';
+      }
+    });
+
+    function validateUsername(username) {
+      if (username.length < 3 || username.length > 20) return false;
+      if (!/^[a-zA-Z0-9_]+$/.test(username)) return false;
+      return true;
+    }
+
+    function setUsername(username) {
+      usernameInput.value = username;
+      usernameInput.dispatchEvent(new Event('input'));
+    }
+
+    function skipUsername() {
+      // Store empty username
+      localStorage.setItem('username', '');
+      // Redirect to homepage
+      window.location.href = 'homepage.html';
+    }
+
+    // Form submission
+    document.getElementById('username-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = usernameInput.value.trim();
+      
+      if (validateUsername(username)) {
+        // Store username
+        localStorage.setItem('username', username);
+        
+        // Show success animation
+        continueBtn.textContent = 'Creating Account...';
+        continueBtn.disabled = true;
+        
+        // Simulate account creation
+        setTimeout(() => {
+          window.location.href = 'homepage.html';
+        }, 1500);
+      }
+    });
+
+    // Check if user has already completed this step
+    window.addEventListener('load', function() {
+      const existingUsername = localStorage.getItem('username');
+      if (existingUsername) {
+        // User already has a username, redirect to homepage
+        window.location.href = 'homepage.html';
+      }
+    });
+  </script>
+</body>
+</html>

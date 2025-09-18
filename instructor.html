@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Instructor Portal</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
@@ -279,5 +280,7 @@
       q('lessons').innerHTML = (data.lessons || []).map(l => `<li><b>#${l.id}</b> ${l.title} <small>(${l.created_at})</small><br/><small>${l.description || ''}</small><br/><a href="${l.content_url}" target="_blank">${l.content_url}</a></li>`).join('');
     });
   </script>
+  <script src="js/mousetrail.js"></script>
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

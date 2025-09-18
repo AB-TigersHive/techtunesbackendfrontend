@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes • Profile</title>
 
   <!-- Utility CSS -->
@@ -17,6 +18,162 @@
   />
 
   <link rel="stylesheet" href="css/chatbot.css">
+
+  <style>
+    /* Clean Avatar Display */
+    .avatar-display-container {
+      position: relative;
+      display: inline-block;
+      margin: 1rem auto;
+      transform: translateY(-10px);
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 120px;
+      height: 150px;
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.1) 0%, 
+        rgba(255, 255, 255, 0.05) 100%);
+      border: 2px solid rgba(212, 158, 251, 0.3);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .avatar-frame:hover {
+      transform: translateY(-5px);
+      box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      border-color: rgba(212, 158, 251, 0.5);
+    }
+
+    .pickbot-display {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      top: -20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    /* Avatar Section inside form */
+    .avatar-section {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 158, 251, 0.2);
+      border-radius: 12px;
+      text-align: center;
+      max-height: 200px;
+      overflow: visible;
+    }
+
+    .avatar-section label {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 16px;
+      font-weight: 600;
+      color: #d49efb;
+    }
+
+    .avatar-section .btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      font-size: 14px;
+    }
+
+    /* Nonprofit Section */
+    .nonprofit-section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 158, 251, 0.2);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .nonprofit-section label {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 16px;
+      font-weight: 600;
+      color: #d49efb;
+    }
+
+    .nonprofit-display {
+      background: rgba(212, 158, 251, 0.1);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(212, 158, 251, 0.3);
+    }
+
+    .nonprofit-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .nonprofit-description {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.4;
+    }
+
+    .nonprofit-section .btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      font-size: 14px;
+    }
+
+    /* Customize Avatar Button */
+    #edit-avatar-btn {
+      margin: 1rem auto;
+      display: block;
+      text-align: center;
+      width: fit-content;
+    }
+
+    /* Centralize all form elements */
+    #profile-form {
+      text-align: center;
+    }
+
+    #profile-form label {
+      display: block;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #d49efb;
+    }
+
+    #profile-form input,
+    #profile-form select,
+    #profile-form textarea {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .form-actions {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .form-actions button {
+      margin: 0 0.5rem;
+    }
+  </style>
 
   <!-- Anime.js for avatar animation -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
@@ -53,27 +210,73 @@
         <option>Saxophone</option>
       </select>
 
-      
-      
+      <label for="skill-level">Skill Level:</label>
+      <select id="skill-level">
+        <option value="">— Select —</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+        <option>Expert</option>
+      </select>
 
-     
+      <label for="bio">Bio (Optional):</label>
+      <textarea id="bio" placeholder="Tell us about your musical journey..." rows="3"></textarea>
+
+      <!-- Nonprofit Organization Section (Premium users only) -->
+      <div class="nonprofit-section" id="nonprofit-section" style="display: none;">
+        <label>Your Supported Organization</label>
+        <div class="nonprofit-display" id="nonprofit-display">
+          <!-- Nonprofit info will be loaded here -->
+        </div>
+        <a href="nonprofit.html" class="btn">Change Organization</a>
+      </div>
+
+      <!-- Customize Avatar Button -->
+      <a href="avatar.html" id="edit-avatar-btn" class="btn">Customize Your Avatar</a>
+
+      <!-- Avatar Section -->
+      <div class="avatar-section">
+        <div class="avatar-display-container">
+          <div class="avatar-frame">
+            <div id="pickbot-display" class="pickbot-display">
+              <!-- PickBot character layers (same as avatar creation page) -->
+              <div id="avatar-base" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 100px; z-index: 4; background-color: #ffffff; mask-image: url('images/ogbot.png'); mask-repeat: no-repeat; mask-position: center; mask-size: contain;"></div>
+              <img id="layer-hands" style="position: absolute; bottom: 30px; left: 44%; transform: translateX(-50%) scaleX(1.2); width: 85px; z-index: 5; display: none;" src="" alt="Hands">
+              <img id="layer-eyes" style="position: absolute; bottom: 55px; left: 50%; transform: translateX(-50%); width: 35px; z-index: 6; display: none;" src="" alt="Eyes">
+              <img id="layer-mouth" style="position: absolute; bottom: 35px; left: 50%; transform: translateX(-50%); width: 25px; z-index: 7; display: none;" src="" alt="Mouth">
+              <img id="layer-accessories" style="position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%); width: 50px; z-index: 8; display: none;" src="" alt="Accessories">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="save-profile-btn">
+          <span class="btn-text">Save Profile</span>
+          <span class="btn-loading" style="display: none;">Saving...</span>
+        </button>
+        <button type="button" id="reset-profile-btn">Reset</button>
+      </div>
+
+      <div id="form-messages" style="margin-top: 1rem;"></div>
     </form>
 
-    <!-- Link to full-page avatar editor -->
-    <a href="avatar.html" id="edit-avatar-btn" class="btn">Customize Your Avatar</a>
-
-    <!-- Avatar preview - live PickBot character from avatar creation -->
-    <div id="avatar-preview-container" style="margin-top:1.5rem; text-align:center;">
-      <h3>Your Avatar</h3>
-      <div id="pickbot-display" style="position: relative; display: inline-block; width: 220px; height: 300px; background: transparent; margin: 0 auto;">
-        <!-- PickBot character layers (same as avatar creation page) -->
-        <div id="avatar-base" style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 220px; height: 300px; z-index: 4; background-color: #ffffff; mask-image: url('images/ogbot.png'); mask-repeat: no-repeat; mask-position: center; mask-size: contain;"></div>
-        <img id="layer-hands" style="position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) scaleX(1.2); width: 180px; z-index: 5; display: none;" src="" alt="Hands">
-        <img id="layer-eyes" style="position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%); width: 80px; z-index: 6; display: none;" src="" alt="Eyes">
-        <img id="layer-mouth" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 60px; z-index: 7; display: none;" src="" alt="Mouth">
-        <img id="layer-accessories" style="position: absolute; bottom: 160px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 8; display: none;" src="" alt="Accessories">
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Confirm Reset</h3>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to reset the form? All changes will be lost.</p>
+        </div>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="modal-btn cancel-btn">Cancel</button>
+          <button id="modal-confirm" class="modal-btn confirm-btn">Reset</button>
+        </div>
       </div>
     </div>
+
   </main>
 
   <!-- Mousetrail Utility -->
@@ -135,6 +338,39 @@
     
     // Load avatar when page loads
     document.addEventListener('DOMContentLoaded', loadAvatar);
+    
+    // Load nonprofit information for premium users
+    function loadNonprofitInfo() {
+      const userPlan = localStorage.getItem('userPlan');
+      const nonprofitSection = document.getElementById('nonprofit-section');
+      
+      if (userPlan === 'premium') {
+        // Show nonprofit section for premium users
+        nonprofitSection.style.display = 'block';
+        
+        // Load nonprofit data
+        const nonprofitData = localStorage.getItem('selectedNonprofit');
+        if (nonprofitData) {
+          try {
+            const nonprofit = JSON.parse(nonprofitData);
+            const nonprofitDisplay = document.getElementById('nonprofit-display');
+            
+            nonprofitDisplay.innerHTML = `
+              <div class="nonprofit-name">${nonprofit.name}</div>
+              <div class="nonprofit-description">${nonprofit.description}</div>
+            `;
+          } catch (e) {
+            console.error('Error loading nonprofit data:', e);
+          }
+        }
+      } else {
+        // Hide nonprofit section for freemium users
+        nonprofitSection.style.display = 'none';
+      }
+    }
+    
+    // Load nonprofit info when page loads
+    document.addEventListener('DOMContentLoaded', loadNonprofitInfo);
   </script>
 
   <!-- load saved avatar if it exists -->
@@ -162,6 +398,188 @@
           if (profile.inst) instSelect.value = profile.inst;
         } catch (e) {
           console.error('Error loading profile data:', e);
+        }
+      }
+    });
+  </script>
+
+  <!-- Enhanced Form Handling -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('profile-form');
+      const saveBtn = document.getElementById('save-profile-btn');
+      const resetBtn = document.getElementById('reset-profile-btn');
+      const messagesContainer = document.getElementById('form-messages');
+      
+      // Form validation
+      function validateForm() {
+        const name = document.getElementById('profile-name').value.trim();
+        const instrument = document.getElementById('favorite-instrument').value;
+        
+        clearMessages();
+        
+        if (!name) {
+          showMessage('Please enter your name', 'error');
+          return false;
+        }
+        
+        if (name.length < 2) {
+          showMessage('Name must be at least 2 characters long', 'error');
+          return false;
+        }
+        
+        if (!instrument) {
+          showMessage('Please select your favorite instrument', 'error');
+          return false;
+        }
+        
+        return true;
+      }
+      
+      // Show messages
+      function showMessage(text, type = 'info') {
+        const message = document.createElement('div');
+        message.className = `message ${type}`;
+        message.textContent = text;
+        messagesContainer.appendChild(message);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+          if (message.parentNode) {
+            message.parentNode.removeChild(message);
+          }
+        }, 5000);
+      }
+      
+      // Clear messages
+      function clearMessages() {
+        messagesContainer.innerHTML = '';
+      }
+      
+      // Loading state
+      function setLoading(loading) {
+        if (loading) {
+          saveBtn.classList.add('loading');
+          saveBtn.disabled = true;
+        } else {
+          saveBtn.classList.remove('loading');
+          saveBtn.disabled = false;
+        }
+      }
+      
+      // Form submission
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (!validateForm()) {
+          return;
+        }
+        
+        setLoading(true);
+        clearMessages();
+        
+        try {
+          // Simulate API call delay
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          
+          // Get form data
+          const profileData = {
+            name: document.getElementById('profile-name').value.trim(),
+            instrument: document.getElementById('favorite-instrument').value,
+            skillLevel: document.getElementById('skill-level').value,
+            bio: document.getElementById('bio').value.trim(),
+            lastUpdated: new Date().toISOString()
+          };
+          
+          // Save to localStorage
+          localStorage.setItem('technoProfile', JSON.stringify(profileData));
+          
+          // Show success
+          showMessage('Profile saved successfully! 🎉', 'success');
+          
+          // Update button temporarily
+          const originalText = saveBtn.querySelector('.btn-text').textContent;
+          saveBtn.querySelector('.btn-text').textContent = 'Saved! ✓';
+          saveBtn.style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+          
+          setTimeout(() => {
+            saveBtn.querySelector('.btn-text').textContent = originalText;
+            saveBtn.style.background = '';
+          }, 2000);
+          
+        } catch (error) {
+          showMessage('Failed to save profile. Please try again.', 'error');
+          console.error('Save error:', error);
+        } finally {
+          setLoading(false);
+        }
+      });
+      
+      // Reset form with custom modal
+      resetBtn.addEventListener('click', function() {
+        showModal();
+      });
+      
+      // Modal functions
+      function showModal() {
+        const modal = document.getElementById('custom-modal');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      }
+      
+      function hideModal() {
+        const modal = document.getElementById('custom-modal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+      }
+      
+      // Modal event listeners
+      document.getElementById('modal-cancel').addEventListener('click', hideModal);
+      document.getElementById('modal-confirm').addEventListener('click', function() {
+        form.reset();
+        clearMessages();
+        showMessage('Form reset successfully', 'info');
+        hideModal();
+      });
+      
+      // Close modal when clicking overlay
+      document.getElementById('custom-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          hideModal();
+        }
+      });
+      
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          hideModal();
+        }
+      });
+      
+      // Real-time validation
+      const nameInput = document.getElementById('profile-name');
+      nameInput.addEventListener('input', function() {
+        const value = this.value.trim();
+        if (value.length > 0 && value.length < 2) {
+          this.style.borderColor = '#ff6b6b';
+        } else if (value.length >= 2) {
+          this.style.borderColor = '#51cf66';
+        } else {
+          this.style.borderColor = 'rgba(212, 158, 251, 0.3)';
+        }
+      });
+      
+      // Load existing profile data
+      const savedProfile = localStorage.getItem('technoProfile');
+      if (savedProfile) {
+        try {
+          const profile = JSON.parse(savedProfile);
+          document.getElementById('profile-name').value = profile.name || '';
+          document.getElementById('favorite-instrument').value = profile.instrument || '';
+          document.getElementById('skill-level').value = profile.skillLevel || '';
+          document.getElementById('bio').value = profile.bio || '';
+        } catch (e) {
+          console.error('Error loading profile:', e);
         }
       }
     });
@@ -205,5 +623,6 @@
 </div>
 <script src="js/chatbot.js"></script>
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

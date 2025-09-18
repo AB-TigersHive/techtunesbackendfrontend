@@ -10,18 +10,3 @@
   z-index: 2;
 }
 
-.pickbot-arm.left {
-  top: 45%;
-  left:22px;
-  transform-origin: 80% 18%;
-  background-image: url("../Base Hands@4x - Left.png");
-  transform: translateY(-50%);
-}
-
-.pickbot-arm.right {
-  top: 45%;
-  right: -22px;
-  transform-origin: 20% 18%;
-  background-image: url("../Base Hands@4x - Right.png");
-  transform: translateY(-50%);
-}

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes - Registration 6</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
@@ -489,7 +490,7 @@
         </div>
       </div>
 
-      <h2 class="question-title">Choose your favorite music genres:</h2>
+      <h2 class="question-title">Choos as many genres as you like:</h2>
 
       <div class="music-options">
         <!-- original six genres -->
@@ -609,7 +610,7 @@
       </div>
 
       <div class="continue-section">
-        <button class="continue-btn" onclick="window.location.href='reg8.html'">Finish</button>
+        <button class="continue-btn" id="continue-btn" onclick="handleContinue()">Finish</button>
       </div>
     </div>
   </main>
@@ -630,12 +631,40 @@
       });
     });
 
+    // Handle continue with freemium parameter preservation
+    function handleContinue() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFreemium = urlParams.get('freemium') === 'true';
+      
+      if (isFreemium) {
+        window.location.href = 'reg8.html?freemium=true';
+      } else {
+        window.location.href = 'reg8.html';
+      }
+    }
+
     const continueBtn = document.querySelector('.continue-btn');
     const checkboxes = document.querySelectorAll('input[name="musicGenres"]');
 
     // enable button if at least one checked
     checkboxes.forEach(cb => {
       cb.addEventListener('change', () => {
+        // Special handling for "Mix of Everything" option
+        if (cb.id === 'everything' && cb.checked) {
+          // Clear all other checkboxes when "Mix of Everything" is selected
+          checkboxes.forEach(otherCb => {
+            if (otherCb.id !== 'everything') {
+              otherCb.checked = false;
+            }
+          });
+        } else if (cb.id !== 'everything' && cb.checked) {
+          // If any other option is selected, uncheck "Mix of Everything"
+          const everythingCb = document.getElementById('everything');
+          if (everythingCb) {
+            everythingCb.checked = false;
+          }
+        }
+        
         const anyChecked = document.querySelectorAll('input[name="musicGenres"]:checked').length > 0;
         continueBtn.disabled = !anyChecked;
         continueBtn.style.pointerEvents = anyChecked ? 'auto' : 'none';
@@ -706,5 +735,6 @@
 </div>
 <script src="js/chatbot.js"></script>
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

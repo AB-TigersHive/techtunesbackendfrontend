@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes - Registration 5</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
@@ -567,7 +568,7 @@
       </div>
 
       <div class="continue-section">
-        <button class="continue-btn" onclick="window.location.href='reg6.html'" disabled>Continue</button>
+        <button class="continue-btn" id="continue-btn" onclick="handleContinue()" disabled>Continue</button>
       </div>
     </div>
   </main>
@@ -590,6 +591,18 @@
         }, 150);
       });
     });
+
+    // Handle continue with freemium parameter preservation
+    function handleContinue() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFreemium = urlParams.get('freemium') === 'true';
+      
+      if (isFreemium) {
+        window.location.href = 'reg6.html?freemium=true';
+      } else {
+        window.location.href = 'reg6.html';
+      }
+    }
 
     // Enable continue button when an option is selected
     const continueBtn = document.querySelector('.continue-btn');
@@ -657,5 +670,6 @@
 <script src="js/chatbot.js"></script>
 
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

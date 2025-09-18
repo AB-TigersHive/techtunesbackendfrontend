@@ -1,0 +1,165 @@
+/* Global Zoom Fix for TechTunes Project */
+/* This file prevents elements from falling out of place when zooming */
+
+/* Reset and base styles for zoom stability */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Prevent zoom issues with fixed positioning */
+body {
+  min-width: 100vw;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Fix for absolutely positioned elements */
+[style*="position: absolute"],
+[style*="position: fixed"] {
+  transform-origin: 0 0;
+}
+
+/* Responsive viewport units that work with zoom */
+:root {
+  --vw: 1vw;
+  --vh: 1vh;
+  --vmin: 1vmin;
+  --vmax: 1vmax;
+}
+
+/* Fix for elements using percentage positioning */
+[style*="left:"]:not([style*="left: 0"]),
+[style*="right:"]:not([style*="right: 0"]),
+[style*="top:"]:not([style*="top: 0"]),
+[style*="bottom:"]:not([style*="bottom: 0"]) {
+  position: absolute;
+}
+
+/* Fix for background images */
+[style*="background-image"] {
+  background-attachment: scroll;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Fix for containers that might break on zoom */
+.container,
+.wrapper,
+.main-content {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fix for text elements */
+h1, h2, h3, h4, h5, h6, p, span, div {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Fix for images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fix for buttons and interactive elements */
+button, a, input, select, textarea {
+  min-height: 44px; /* Prevent tiny clickable areas on zoom */
+  min-width: 44px;
+}
+
+/* Media queries for different zoom levels */
+@media screen and (max-width: 1200px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    font-size: 10px;
+  }
+}
+
+/* Fix for specific TechTunes elements */
+.pickbot-container,
+.avatar-container,
+.lesson-container {
+  position: absolute;
+  transform-origin: center center;
+}
+
+/* Fix for path elements */
+.yellow-path,
+.path-tile {
+  position: absolute;
+  transform-origin: center center;
+}
+
+/* Fix for signs and buildings */
+.finish-sign,
+.melody-meadows,
+.rhythm-ranch,
+.strum-street,
+.chord-corner,
+.tuner-town {
+  position: absolute;
+  transform-origin: center center;
+}
+
+/* Prevent horizontal scroll on zoom */
+body {
+  overflow-x: hidden;
+  width: 100vw;
+}
+
+/* Fix for floating elements */
+.floating-notes,
+.clouds,
+.stars,
+.particles {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Ensure proper scaling on zoom */
+@media screen and (zoom: 0.5) {
+  body { transform: scale(1); }
+}
+
+@media screen and (zoom: 0.75) {
+  body { transform: scale(1); }
+}
+
+@media screen and (zoom: 1.25) {
+  body { transform: scale(1); }
+}
+
+@media screen and (zoom: 1.5) {
+  body { transform: scale(1); }
+}
+
+@media screen and (zoom: 2) {
+  body { transform: scale(1); }
+}

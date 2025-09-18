@@ -7,6 +7,7 @@
 
   <!-- Utility CSS (relative path) -->
   <link rel="stylesheet" href="css/mousetrail.css">
+  <link rel="stylesheet" href="css/zoom-fix.css">
 
   <link rel="stylesheet" href="css/chatbot.css">
 
@@ -15,34 +16,47 @@
     body {
       margin: 0;
       padding: 0;
-      height: 100vh;
+      min-height: 100vh;
+      width: 100%;
+      top: 10;
       position: relative;
       overflow-x: hidden;
       overflow-y: hidden;
       background-image:
         url('images/Floor.png'),
+        url('images/Background/Brick With Title.png'),
         url('images/Brick_Wall.png'),
         url('images/Light.png');
       background-size:
         100%,
         cover,
+        cover,
         100%;
       background-position:
-        bottom,
-        center,
+        bottom center,
+        center -50px,
+        center -50px,
         top left;
+        top: 110;
       background-repeat:
+        no-repeat,
         no-repeat,
         no-repeat,
         no-repeat;
       background-attachment:
-        scroll,
-        scroll,
-        scroll;
+        fixed,
+        fixed,
+        fixed,
+        fixed;
       z-index: 0;
     }
 
-    /* Hide scrollbars */
+    /* Hide scrollbars and remove default backgrounds */
+    html {
+      background: transparent;
+      margin: 0;
+      padding: 0;
+    }
     html, body {
       overflow: hidden;
     }
@@ -61,85 +75,8 @@
       background: transparent;
     }
 
-    /* ─── NAVIGATION ─── */
-    nav {
-      position: absolute;
-      top: 20px;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      z-index: 3;
-    }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      padding: 0;
-      margin: 0;
-    }
-    nav ul li a {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 500;
-      position: relative;
-      transition: 0.3s ease;
-    }
-    nav ul li a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #ffffff;
-      transition: 0.3s ease;
-    }
-    nav ul li a:hover::after {
-      width: 100%;
-    }
 
-    /* ─── Page Loader & Symbols ─── */
-    .page-loader {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #281e66, hsl(248, 54%, 36%));
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 1;
-      transition: opacity 0.5s ease;
-    }
-    .page-loader.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .loader-symbol {
-      font-size: 4rem;
-      color: #ef09d0;
-      animation: spin 2s linear infinite;
-      text-shadow: 0 0 20px #ef09d0;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
 
-    .logo {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 200px;
-      background-image: url('images/title.jpeg');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-      z-index: 2;
-    }
   
 
     /* ─── Cards ─── */
@@ -165,8 +102,8 @@
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 330px;
-      height: 880px;
+      width: 450px;
+      height: 1200px;
       background-image: url('images/LessonIsland.png');
       transform-origin: center bottom;
     }
@@ -174,8 +111,8 @@
   position: absolute;
   top: -15%;    /* adjust as needed */
   left: 2%;   /* position next to impact */
-  width: 400px;
-  height: 400px;
+  width: 500px;
+  height: 500px;
   background-image: url("images/Background/Lamp Dressing Room@4x.png");
   background-size: contain;
   background-repeat: no-repeat;
@@ -186,8 +123,8 @@
       position: absolute;
       bottom: 20%;
       left: 5%;
-      width: 800px;
-      height: 300px;
+      width: 1000px;
+      height: 400px;
       background-image: url('images/TuneStation.png');
       background-position: left;
     }
@@ -195,8 +132,8 @@
       position: absolute;
       bottom: 20%;
       right: 5%;
-      width: 300px;
-      height: 300px;
+      width: 400px;
+      height: 400px;
       background-image: url('images/SongSearch.png');
       background-position: right;
     }
@@ -204,16 +141,16 @@
       position: absolute;
       top: 15%;
       left: 15%;
-      width: 200px;
-      height: 200px;
+      width: 280px;
+      height: 280px;
       background-image: url('images/Impact.png');
     }
     .profile {
       position: absolute;
       top: 10%;
       right: 10%;
-      width: 200px;
-      height: 200px;
+      width: 280px;
+      height: 280px;
       background-image: url('images/Profile.png');
     }
 
@@ -265,27 +202,14 @@
     .glow {
       text-shadow: 0 0 10px currentColor;
     }
+
   </style>
 </head>
 <body>
 
-  <!-- NAV BAR -->
-  <nav>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="login.html" id="nav-login">Login</a></li>
-      <li><a href="profile.html" id="nav-profile">Profile</a></li>
-      <li><a href="#" id="nav-logout" style="display:none">Logout</a></li>
-    </ul>
-  </nav>
 
-  <!-- PAGE LOADER -->
-  <div class="page-loader" id="pageLoader">
-    <div class="loader-symbol">♪</div>
-  </div>
 
   <!-- MAIN CONTENT -->
-  <div class="logo"></div>
   <a href="lesson_island.html" class="lesson-island" aria-label="Music Selection"></a>
   <div class="tune-station"></div>
   <div class="song-search"></div>
@@ -297,14 +221,12 @@
   <a href="impact.html" class="impact"></a>
   <div class="light"></div>
 
+
   <!-- FLOATING SYMBOLS CONTAINER -->
   <div id="floating-symbols" class="floating-symbols"></div>
 
   <!-- SCRIPTS -->
   <script>
-    window.addEventListener('load', () => {
-      setTimeout(() => document.getElementById('pageLoader').classList.add('hidden'), 1000);
-    });
 
     const symbols = ['♪','♫','♬','♭','♯','♩','♨','♮','𝄞','𝄢','𝄡','𝄽','𝄾','𝄿','𝅀','𝅁','𝅂'];
     const container = document.getElementById('floating-symbols');
@@ -378,5 +300,7 @@
     </div>
 </div>
 <script src="js/chatbot.js"></script>
+<script src="js/difficulty-system.js"></script>
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>

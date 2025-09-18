@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
   <title>Tech Tunes - Registration 2</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/mousetrail.css">
@@ -426,7 +427,7 @@
       </div>
 
       <div class="continue-section">
-        <a href="reg4.html" class="continue-btn">Awesome!</a>
+        <a href="reg4.html" class="continue-btn" id="continue-btn">Awesome!</a>
       </div>
     </div>
   </main>
@@ -437,6 +438,18 @@
     <a href="#">Privacy</a> |
     <a href="#">Contact</a>
   </footer>
+  <script>
+    // Preserve freemium parameter through registration flow
+    document.addEventListener('DOMContentLoaded', function() {
+      const continueBtn = document.getElementById('continue-btn');
+      const urlParams = new URLSearchParams(window.location.search);
+      const isFreemium = urlParams.get('freemium') === 'true';
+      
+      if (isFreemium) {
+        continueBtn.href = 'reg4.html?freemium=true';
+      }
+    });
+  </script>
   <script src="js/mousetrail.js"></script>
   <script src="js/pickbot.js"></script>
 
@@ -478,5 +491,6 @@
 </div>
 <script src="js/chatbot.js"></script>
 
+  <script src="js/zoom-handler.js"></script>
 </body>
 </html>
