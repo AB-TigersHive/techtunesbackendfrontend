@@ -875,9 +875,97 @@
     .alert-modal-content.info .alert-icon {
       background: rgba(33, 150, 243, 0.2);
     }
+
+    /* Registration Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      backdrop-filter: blur(10px);
+    }
+    .modal-content {
+      background: rgba(10, 15, 15, 0.95);
+      border: 3px solid rgba(212, 158, 251, 0.5);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal-header h3 {
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .password-strength {
+      height: 5px;
+      width: 0%;
+      background: #ef4444;
+      border-radius: 5px;
+      transition: width 0.3s, background 0.3s;
+    }
+    .password-strength.weak { width: 25%; background: #ef4444; }
+    .password-strength.fair { width: 50%; background: #f59e0b; }
+    .password-strength.good { width: 75%; background: #3b82f6; }
+    .password-strength.strong { width: 100%; background: #10b981; }
+
   </style>
 </head>
 <body>
+  <!-- Registration Modal -->
+  <div id="register-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create Account</h3>
+        <button id="close-register" class="close-btn">&times;</button>
+      </div>
+      <form id="register-form">
+        <div class="form-group">
+          <label for="register-name">Full Name</label>
+          <input type="text" id="register-name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email Address</label>
+          <input type="email" id="register-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" placeholder="Create a password" required>
+          <div id="password-strength" class="password-strength"></div>
+        </div>
+        <div class="form-group">
+          <label for="register-confirm">Confirm Password</label>
+          <input type="password" id="register-confirm" placeholder="Confirm your password" required>
+        </div>
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="agree-terms" required>
+            I agree to the <a href="#">Terms and Conditions</a>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" id="register-btn">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Music Note Effects -->
   <div class="music-notes">
     <div class="music-note">♪</div>
@@ -917,56 +1005,36 @@
         <
       </div>
 
-      <!-- Account Type Selection -->
-      <div class="account-type-selection" id="account-type-selection">
-        <h3>Select Account Type</h3>
-        <div class="account-types">
-          <button class="account-type-btn" data-type="user">
-            <div class="account-icon">👤</div>
-            <div class="account-info">
-              <h4>User Account</h4>
-              <p>Access lessons, tuner, and profile features</p>
-            </div>
-          </button>
-          <button class="account-type-btn" data-type="admin">
-            <div class="account-icon">⚙️</div>
-            <div class="account-info">
-              <h4>Admin Account</h4>
-              <p>Manage users, content, and system settings</p>
-            </div>
-          </button>
-        </div>
-      </div>
-
       <!-- Login Form -->
-      <form id="login-form" style="display: none;">
+      <form id="login-form">
         <div class="form-header">
-          <button type="button" class="back-btn" id="back-btn">← Back</button>
-          <h3 id="form-title">User Login</h3>
+          <h3 id="form-title">Login</h3>
         </div>
         
         <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="Enter your email" required>
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required>
         </div>
 
         <div class="form-group">
-          <label for="password">Password</label>
+          <label for="login-password">Password</label>
           <div class="password-group">
-            <input type="password" id="password" placeholder="Enter your password" required>
-            <button type="button" class="password-toggle" id="password-toggle">👁️</button>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle" id="password-toggle">
+              <span class="eye-icon">👁️</span>
+            </button>
           </div>
         </div>
 
         <div class="form-options">
           <label class="remember-me">
-            <input type="checkbox" id="remember">
+            <input type="checkbox" id="remember-me">
             Remember me
           </label>
           <a href="password-reset.html" class="forgot-password">Forgot password?</a>
         </div>
 
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit" class="btn btn-primary" id="login-btn">Sign In</button>
 
         <div class="divider">
           <span>or</span>
@@ -1043,206 +1111,9 @@
 </div>
 
   <!-- Scripts -->
-<script src="js/chatbot.js"></script>
+  <script src="js/chatbot.js"></script>
   <script src="js/mousetrail.js"></script>
-  <script>
-    // Custom Alert Function
-    function showCustomAlert(message, type = 'info') {
-      const modal = document.getElementById('custom-alert-modal');
-      const icon = document.getElementById('alert-icon');
-      const title = document.getElementById('alert-title');
-      const messageEl = document.getElementById('alert-message');
-      const content = modal.querySelector('.alert-modal-content');
-      
-      // Set message
-      messageEl.textContent = message;
-      
-      // Set type-specific content
-      switch(type) {
-        case 'error':
-          icon.textContent = '❌';
-          title.textContent = 'Error';
-          content.className = 'alert-modal-content error';
-          break;
-        case 'success':
-          icon.textContent = '✅';
-          title.textContent = 'Success';
-          content.className = 'alert-modal-content success';
-          break;
-        case 'info':
-        default:
-          icon.textContent = 'ℹ️';
-          title.textContent = 'Information';
-          content.className = 'alert-modal-content info';
-          break;
-      }
-      
-      // Show modal
-      modal.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-      
-      // Auto-hide after 3 seconds for success messages
-      if (type === 'success') {
-        setTimeout(() => {
-          hideCustomAlert();
-        }, 3000);
-      }
-    }
-    
-    function hideCustomAlert() {
-      const modal = document.getElementById('custom-alert-modal');
-      modal.style.display = 'none';
-      document.body.style.overflow = 'auto';
-    }
-
-    // Enhanced login functionality with account type selection
-    document.addEventListener('DOMContentLoaded', function() {
-      const accountTypeSelection = document.getElementById('account-type-selection');
-      const loginForm = document.getElementById('login-form');
-      const formTitle = document.getElementById('form-title');
-      const backBtn = document.getElementById('back-btn');
-      const passwordToggle = document.getElementById('password-toggle');
-      const passwordInput = document.getElementById('password');
-      
-      let selectedAccountType = 'user';
-
-      // Account type selection
-      document.querySelectorAll('.account-type-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-          // Remove selected class from all buttons
-          document.querySelectorAll('.account-type-btn').forEach(b => b.classList.remove('selected'));
-          
-          // Add selected class to clicked button
-          this.classList.add('selected');
-          
-          // Get account type
-          selectedAccountType = this.getAttribute('data-type');
-          
-          
-          // Update form title
-          formTitle.textContent = selectedAccountType === 'admin' ? 'Admin Login' : 'User Login';
-          
-          // Show login form with animation
-          accountTypeSelection.style.display = 'none';
-          loginForm.style.display = 'block';
-          loginForm.style.opacity = '0';
-          loginForm.style.transform = 'translateY(20px)';
-          
-          setTimeout(() => {
-            loginForm.style.transition = 'all 0.3s ease';
-            loginForm.style.opacity = '1';
-            loginForm.style.transform = 'translateY(0)';
-          }, 10);
-        });
-      });
-
-      // Back button
-      backBtn.addEventListener('click', function() {
-        loginForm.style.opacity = '0';
-        loginForm.style.transform = 'translateY(20px)';
-        
-        setTimeout(() => {
-          loginForm.style.display = 'none';
-          accountTypeSelection.style.display = 'block';
-          accountTypeSelection.style.opacity = '0';
-          accountTypeSelection.style.transform = 'translateY(20px)';
-          
-          setTimeout(() => {
-            accountTypeSelection.style.transition = 'all 0.3s ease';
-            accountTypeSelection.style.opacity = '1';
-            accountTypeSelection.style.transform = 'translateY(0)';
-          }, 10);
-        }, 300);
-      });
-
-      // Password toggle
-      passwordToggle.addEventListener('click', function() {
-        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-        passwordInput.setAttribute('type', type);
-        passwordToggle.textContent = type === 'password' ? '👁️' : '🙈';
-      });
-
-      // Form submission
-      loginForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-        const remember = document.getElementById('remember').checked;
-
-        if (!email || !password) {
-          showCustomAlert('Please fill in all fields', 'error');
-          return;
-        }
-
-        // Simple validation
-        if (!email.includes('@')) {
-          showCustomAlert('Please enter a valid email address', 'error');
-          return;
-        }
-
-        // Simulate login based on account type
-        const userData = {
-          email: email,
-          name: email.split('@')[0],
-          accountType: selectedAccountType,
-          loginTime: new Date().toISOString(),
-          remember: remember
-        };
-
-        if (remember) {
-          localStorage.setItem('techtunes_user', JSON.stringify(userData));
-        } else {
-          sessionStorage.setItem('techtunes_user', JSON.stringify(userData));
-        }
-
-        // Redirect based on account type
-        if (selectedAccountType === 'admin') {
-          showCustomAlert('Admin login successful! Redirecting to admin panel...', 'success');
-          setTimeout(() => {
-            window.location.href = 'admin.html';
-          }, 2000);
-        } else {
-          showCustomAlert('User login successful! Welcome back!', 'success');
-          setTimeout(() => {
-            window.location.href = 'homepage.html';
-          }, 2000);
-        }
-      });
-
-      // Social login buttons
-      document.getElementById('google-login').addEventListener('click', function() {
-        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Google login would be implemented here`, 'info');
-      });
-
-      document.getElementById('facebook-login').addEventListener('click', function() {
-        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Facebook login would be implemented here`, 'info');
-      });
-
-      document.getElementById('apple-login').addEventListener('click', function() {
-        showCustomAlert(`${selectedAccountType === 'admin' ? 'Admin' : 'User'} Apple login would be implemented here`, 'info');
-      });
-
-      // Sign up link
-      document.getElementById('show-register').addEventListener('click', function(e) {
-        e.preventDefault();
-        showCustomAlert('Redirecting to registration...', 'info');
-        setTimeout(() => {
-          window.location.href = 'reg1.html';
-        }, 1500);
-      });
-
-      // Custom alert OK button
-      document.getElementById('alert-ok-btn').addEventListener('click', hideCustomAlert);
-      
-      // Close modal when clicking overlay
-      document.getElementById('custom-alert-modal').addEventListener('click', function(e) {
-        if (e.target === this) {
-          hideCustomAlert();
-        }
-      });
-    });
-  </script>
+  <script src="js/login.js"></script>
   <script src="js/zoom-handler.js"></script>
 </body>
 </html>

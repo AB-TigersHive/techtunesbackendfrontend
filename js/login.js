@@ -49,6 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const API_URL = 'http://localhost:8001';
+
   // Login Handler
   async function handleLogin(e) {
     e.preventDefault();
@@ -62,42 +64,40 @@ document.addEventListener('DOMContentLoaded', () => {
     setLoading('login-btn', true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Check if user exists
-      const user = await authenticateUser(email, password);
-      
-      if (user) {
-        // Create session
+      const response = await fetch(`${API_URL}/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          username: email,
+          password: password
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+
         const sessionData = {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          avatar: user.avatar,
-          plan: user.plan || 'free',
-          loginTime: new Date().toISOString(),
-          rememberMe: rememberMe
+          token: data.access_token,
+          email: email,
+          loginTime: new Date().toISOString()
         };
         
-        // Store session
         if (rememberMe) {
           localStorage.setItem('techtunes_session', JSON.stringify(sessionData));
         } else {
           sessionStorage.setItem('techtunes_session', JSON.stringify(sessionData));
         }
         
-        // Show success message
         showNotification('Welcome back! Redirecting...', 'success');
         
-        // Redirect after delay
         setTimeout(() => {
           const nextPage = getUrlParameter('next') || 'homepage.html';
           window.location.href = nextPage;
         }, 1000);
         
       } else {
-        showNotification('Invalid email or password', 'error');
+        const errorData = await response.json();
+        showNotification(errorData.detail || 'Invalid email or password', 'error');
       }
       
     } catch (error) {
@@ -123,43 +123,23 @@ document.addEventListener('DOMContentLoaded', () => {
     setLoading('register-btn', true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Check if email already exists
-      if (await userExists(email)) {
-        showNotification('Email already registered', 'error');
-        return;
-      }
-      
-      // Create new user
-      const newUser = await createUser({
-        name,
-        email,
-        password,
-        plan: 'free',
-        avatar: null,
-        createdAt: new Date().toISOString()
+      const response = await fetch(`${API_URL}/users/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: name,
+          email: email,
+          password: password
+        })
       });
-      
-      // Auto-login after registration
-      const sessionData = {
-        id: newUser.id,
-        email: newUser.email,
-        name: newUser.name,
-        avatar: newUser.avatar,
-        plan: newUser.plan,
-        loginTime: new Date().toISOString(),
-        rememberMe: true
-      };
-      
-      localStorage.setItem('techtunes_session', JSON.stringify(sessionData));
-      
-      showNotification('Account created successfully! Welcome to TechTunes!', 'success');
-      
-      setTimeout(() => {
-        window.location.href = 'homepage.html';
-      }, 1500);
+
+      if (response.ok) {
+        showNotification('Account created successfully! Please log in.', 'success');
+        hideRegisterModal();
+      } else {
+        const errorData = await response.json();
+        showNotification(errorData.detail || 'Registration failed', 'error');
+      }
       
     } catch (error) {
       showNotification('Registration failed. Please try again.', 'error');
@@ -414,27 +394,4 @@ document.addEventListener('DOMContentLoaded', () => {
     return urlParams.get(name);
   }
 
-  // Mock API Functions (Replace with real API calls)
-  async function authenticateUser(email, password) {
-    // Mock user database
-    const users = JSON.parse(localStorage.getItem('techtunes_users') || '[]');
-    return users.find(user => user.email === email && user.password === password);
-  }
-
-  async function userExists(email) {
-    const users = JSON.parse(localStorage.getItem('techtunes_users') || '[]');
-    return users.some(user => user.email === email);
-  }
-
-  async function createUser(userData) {
-    const users = JSON.parse(localStorage.getItem('techtunes_users') || '[]');
-    const newUser = {
-      id: `user_${Date.now()}`,
-      ...userData,
-      password: btoa(userData.password) // Simple encoding (use proper hashing in production)
-    };
-    users.push(newUser);
-    localStorage.setItem('techtunes_users', JSON.stringify(users));
-    return newUser;
-  }
 });
