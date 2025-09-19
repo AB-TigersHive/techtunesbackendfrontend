@@ -1,0 +1,17 @@
+fastapi
+sqlalchemy
+python-jose[cryptography]
+numpy
+soundfile
+librosa
+scipy
+uvicorn
+python-dotenv
+passlib[bcrypt]
+alembic
+gunicorn
+pydantic-settings
+pytest
+httpx
+python-multipart
+trio

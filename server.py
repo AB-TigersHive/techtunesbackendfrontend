@@ -15,9 +15,8 @@ import crud
 import models
 import schemas
 import security
-from database import SessionLocal, engine, get_db
-
-models.Base.metadata.create_all(bind=engine)
+from database import get_db
+from config import settings
 
 # ───── App & Logging ─────────────────────────────────────────
 logging.basicConfig(level=logging.INFO)
@@ -27,7 +26,7 @@ app = FastAPI(title="TechTunes API", version="3.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -192,6 +191,3 @@ async def health():
     return {"status": "healthy", "version": app.version}
 
 # ───── Main Runner ───────────────────────────────────────────
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8001, reload=True)
