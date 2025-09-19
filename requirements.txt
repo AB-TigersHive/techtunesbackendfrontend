@@ -1,37 +1,38 @@
+# Build tools
+setuptools>=69.0.0
+wheel>=0.42.0
+
 # Core FastAPI Framework
-fastapi==0.104.1
-uvicorn[standard]==0.24.0
+fastapi>=0.104.1,<0.115.0
+uvicorn[standard]>=0.24.0,<0.31.0
 
 # Database & ORM
-sqlalchemy==2.0.23
-alembic==1.12.1
+sqlalchemy>=2.0.23,<2.1.0
+alembic>=1.12.1,<1.14.0
 
 # Authentication & Security
-python-jose[cryptography]==3.3.0
-passlib[bcrypt]==1.7.4
-python-multipart==0.0.6
+python-jose[cryptography]>=3.3.0,<4.0.0
+passlib[bcrypt]>=1.7.4,<1.8.0
+python-multipart>=0.0.6,<0.1.0
 
-# Audio Processing
-librosa==0.10.1
-soundfile==0.12.1
-numpy==1.24.3
-scipy==1.11.4
-pyaudio==0.2.11
+# Audio Processing (Heroku-compatible versions)
+librosa>=0.10.1,<0.11.0
+soundfile>=0.12.1,<0.13.0
+numpy>=1.26.0,<2.0.0
+scipy>=1.11.4,<1.15.0
+# Note: pyaudio removed - not compatible with Heroku without system audio libraries
 
 # Data Validation & Serialization
-pydantic==2.5.0
+pydantic>=2.5.0,<3.0.0
 
 # Configuration Management
-python-dotenv==1.0.0
+python-dotenv>=1.0.0,<2.0.0
 
-# HTTP Client (if needed for external APIs)
-httpx==0.25.2
-
-# Development Dependencies (optional)
-# pytest==7.4.3
-# pytest-asyncio==0.21.1
-# black==23.11.0
-# flake8==6.1.0
+# HTTP Client
+httpx>=0.25.2,<0.28.0
 
 # Additional utilities
-typing-extensions==4.8.0
+typing-extensions>=4.8.0,<5.0.0
+
+# ASGI server for production
+gunicorn>=21.2.0,<22.0.0
