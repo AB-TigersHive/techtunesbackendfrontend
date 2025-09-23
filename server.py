@@ -1,4 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException, status, File, UploadFile, Form
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
@@ -10,6 +12,7 @@ import logging
 import soundfile as sf
 import librosa
 import scipy.signal
+import os
 
 import crud
 import models
@@ -32,6 +35,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Serve static files from multiple directories
+STATIC_DIRECTORIES = [
+    "css", "js", "images", "models", "Jukebox_Page_Assets",
+    "registration", "chart-bot", "OneDrive_1_8-22-2025",
+    "Pickbot- Translucent Ideas"
+]
+for directory in STATIC_DIRECTORIES:
+    if os.path.isdir(directory):
+        app.mount(f"/{directory}", StaticFiles(directory=directory), name=directory)
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
@@ -185,6 +198,24 @@ async def tune_guitar(
     except Exception as e:
         logger.error(f"Error in tuning: {e}")
         raise HTTPException(500, str(e))
+
+# ───── Frontend Routes ────────────────────────────────────────
+@app.get("/", response_class=FileResponse)
+async def read_index():
+    return "index.html"
+
+@app.get("/{file_path:path}")
+async def serve_static_file(file_path: str):
+    # This is a catch-all for any other path.
+    # It tries to serve a .html file if it exists.
+    html_file = f"{file_path}.html"
+    if os.path.isfile(html_file):
+        return FileResponse(html_file)
+
+    if os.path.isfile(file_path):
+        return FileResponse(file_path)
+
+    raise HTTPException(status_code=404, detail="Not Found")
 
 # ───── Health Check ──────────────────────────────────────────
 @app.get("/health")
