@@ -33,6 +33,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Mount static files
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
+from fastapi import Request
+
+app.mount("/css", StaticFiles(directory="css"), name="css")
+app.mount("/js", StaticFiles(directory="js"), name="js")
+app.mount("/images", StaticFiles(directory="images"), name="images")
+app.mount("/registration", StaticFiles(directory="registration"), name="registration")
+
+# HTML file responses
+@app.get("/", response_class=HTMLResponse)
+async def read_root(request: Request):
+    with open("index.html") as f:
+        return HTMLResponse(content=f.read(), status_code=200)
+
+@app.get("/{page_name}.html", response_class=HTMLResponse)
+async def read_page(page_name: str):
+    try:
+        with open(f"{page_name}.html") as f:
+            return HTMLResponse(content=f.read(), status_code=200)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Page not found")
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
 # ───── Authentication Dependencies ───────────────────────────
