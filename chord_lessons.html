@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chord Lessons • TechTunes</title>
+  <link rel="stylesheet" href="css/lesson_island.css">
+  <style>
+    .chord-diagram {
+      width: 200px;
+      margin: 20px;
+    }
+    .chord-diagram .string {
+      stroke: #000;
+      stroke-width: 1;
+    }
+    .chord-diagram .fret {
+      stroke: #000;
+      stroke-width: 2;
+    }
+    .chord-diagram .finger {
+      fill: #f00;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chord Lessons</h1>
+  <h2>C Major Chord</h2>
+  <svg class="chord-diagram" viewBox="0 0 100 120">
+    <!-- Frets -->
+    <line class="fret" x1="10" y1="10" x2="90" y2="10" />
+    <line class="fret" x1="10" y1="30" x2="90" y2="30" />
+    <line class="fret" x1="10" y1="50" x2="90" y2="50" />
+    <line class="fret" x1="10" y1="70" x2="90" y2="70" />
+    <line class="fret" x1="10" y1="90" x2="90" y2="90" />
+
+    <!-- Strings -->
+    <line class="string" x1="10" y1="10" x2="10" y2="110" />
+    <line class="string" x1="26" y1="10" x2="26" y2="110" />
+    <line class="string" x1="42" y1="10" x2="42" y2="110" />
+    <line class="string" x1="58" y1="10" x2="58" y2="110" />
+    <line class="string" x1="74" y1="10" x2="74" y2="110" />
+    <line class="string" x1="90" y1="10" x2="90" y2="110" />
+
+    <!-- Fingers -->
+    <circle class="finger" cx="26" cy="20" r="5" />
+    <circle class="finger" cx="58" cy="40" r="5" />
+    <circle class="finger" cx="74" cy="60" r="5" />
+  </svg>
+  <a href="guitar_beginner_path.html">Back to Beginner Path</a>
+  <script>
+    const fingers = document.querySelectorAll('.finger');
+    fingers.forEach(finger => {
+      finger.addEventListener('mouseover', () => {
+        const cx = finger.getAttribute('cx');
+        const cy = finger.getAttribute('cy');
+        const string = document.querySelector(`.string[x1='${cx}']`);
+        const fret = document.querySelector(`.fret[y1='${cy - 10}']`);
+        if (string) {
+          string.style.stroke = '#f00';
+          string.style.strokeWidth = '2';
+        }
+        if (fret) {
+          fret.style.stroke = '#f00';
+          fret.style.strokeWidth = '3';
+        }
+      });
+      finger.addEventListener('mouseout', () => {
+        const cx = finger.getAttribute('cx');
+        const cy = finger.getAttribute('cy');
+        const string = document.querySelector(`.string[x1="\${cx}"]`);
+        const fret = document.querySelector(`.fret[y1="\${cy - 10}"]`);
+        if (string) {
+          string.style.stroke = '#000';
+          string.style.strokeWidth = '1';
+        }
+        if (fret) {
+          fret.style.stroke = '#000';
+          fret.style.strokeWidth = '2';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

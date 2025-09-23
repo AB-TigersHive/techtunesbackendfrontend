@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/zoom-fix.css" />
+  <title>Tech Tunes - Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/mousetrail.css">
+  <link rel="stylesheet" href="css/pickbot.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+
+  <style>
+    :root {
+      --primary-purple: #d49efb;
+      --accent-yellow: #fceabb;
+      --dark-purple: #4c1a80;
+      --teal: #003d4d;
+      --dark-bg: #0a0f0f;
+      --white: #ffffff;
+      --light-gray: #cccccc;
+      --shadow-dark: rgba(0, 0, 0, 0.4);
+      --shadow-light: rgba(0, 0, 0, 0.2);
+      --border-radius: 20px;
+      --border-width: 2.5px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--dark-bg), var(--dark-purple), var(--teal));
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 15, 15, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 2rem;
+    }
+
+    .registration-card {
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      padding: 3rem;
+      width: 100%;
+      max-width: 800px;
+      box-shadow: 0 20px 60px var(--shadow-dark);
+      text-align: center;
+    }
+
+    .progress-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .progress-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: var(--transition);
+    }
+
+    .progress-dot.active {
+      background: linear-gradient(45deg, var(--primary-purple), var(--accent-yellow));
+      transform: scale(1.3);
+    }
+
+    .character-section {
+        margin-bottom: 3rem;
+    }
+
+    .pickbot-image {
+      max-width: 220px;
+      height: auto;
+      margin-bottom: 2rem;
+    }
+
+    .dialogue-bubble {
+      background: linear-gradient(135deg, var(--primary-purple), #e8c5ff);
+      color: #2d1b3d;
+      border: var(--border-width) solid #2d1b3d;
+      border-radius: 25px;
+      padding: 2rem 2.5rem;
+      font-size: 1.8rem;
+      font-weight: 600;
+      position: relative;
+      margin: 0 auto 3rem;
+      max-width: 500px;
+      box-shadow: 0 8px 25px var(--shadow-light);
+      line-height: 1.4;
+    }
+
+    .question-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--white);
+    }
+
+    .skill-options, .guitar-options, .goal-options, .music-options {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        margin-bottom: 3rem;
+    }
+
+    .skill-label, .guitar-label, .goal-label, .music-label {
+      display: block;
+      background: linear-gradient(135deg, rgba(212, 158, 251, 0.9), rgba(212, 158, 251, 0.7));
+      color: #2d1b3d;
+      border: var(--border-width) solid transparent;
+      border-radius: var(--border-radius);
+      padding: 1.2rem 2rem;
+      font-size: 1.3rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 15px var(--shadow-light);
+    }
+
+    .continue-btn {
+      background: linear-gradient(135deg, var(--primary-purple), var(--dark-purple));
+      color: var(--white);
+      border: var(--border-width) solid var(--white);
+      border-radius: var(--border-radius);
+      padding: 1.2rem 3rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      box-shadow: 0 8px 25px var(--shadow-light);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo-text">Tech Tunes</div>
+    <ul>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-container">
+    <div class="registration-card">
+        <div class="progress-indicator">
+            <div class="progress-dot active" data-step="1"></div>
+            <div class="progress-dot" data-step="2"></div>
+            <div class="progress-dot" data-step="3"></div>
+            <div class="progress-dot" data-step="4"></div>
+            <div class="progress-dot" data-step="5"></div>
+        </div>
+
+      <div id="step1" class="step">
+          <div class="character-section">
+            <img src="images/PickbotTrans.png" alt="PickBot" class="pickbot-image"/>
+            <div class="dialogue-bubble">
+              Hi! I'm PickBot, your musical companion!
+            </div>
+          </div>
+          <button class="continue-btn" onclick="nextStep()">Let's Start!</button>
+      </div>
+
+      <div id="step2" class="step hidden">
+            <h2 class="question-title">What's your current guitar skill level?</h2>
+            <div class="skill-options">
+                <div class="skill-option">
+                  <input type="radio" name="skillLevel" value="never" id="never"/>
+                  <label for="never" class="skill-label">I've never picked up a guitar (Beginner) </label>
+                </div>
+                <div class="skill-option">
+                  <input type="radio" name="skillLevel" value="chords" id="chords"/>
+                  <label for="chords" class="skill-label">I know most chords/tabs (Medium) </label>
+                </div>
+                <div class="skill-option">
+                  <input type="radio" name="skillLevel" value="songs" id="songs"/>
+                  <label for="songs" class="skill-label">I can play difficult songs (Hard) </label>
+                </div>
+                <div class="skill-option">
+                  <input type="radio" name="skillLevel" value="advanced" id="advanced"/>
+                  <label for="advanced" class="skill-label">I'm Advanced but want to keep growing (Expert) </label>
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()" disabled>Continue</button>
+      </div>
+
+      <div id="step3" class="step hidden">
+        <h2 class="question-title">What type of guitar are you learning on?</h2>
+        <div class="guitar-options">
+            <div class="guitar-option">
+              <input type="radio" name="guitarType" value="acoustic" id="acoustic"/>
+              <label for="acoustic" class="guitar-label">
+                Acoustic
+              </label>
+            </div>
+            <div class="guitar-option">
+              <input type="radio" name="guitarType" value="electric" id="electric"/>
+              <label for="electric" class="guitar-label">
+                Electric
+              </label>
+            </div>
+            <div class="guitar-option">
+              <input type="radio" name="guitarType" value="both" id="both"/>
+              <label for="both" class="guitar-label">
+                Both
+              </label>
+            </div>
+            <div class="guitar-option">
+              <input type="radio" name="guitarType" value="unsure" id="unsure"/>
+              <label for="unsure" class="guitar-label">
+                Not sure yet
+              </label>
+            </div>
+        </div>
+        <button class="continue-btn" onclick="nextStep()" disabled>Continue</button>
+      </div>
+
+      <div id="step4" class="step hidden">
+        <h2 class="question-title">What are you planning to use Tech Tunes for the most?</h2>
+        <div class="goal-options">
+            <div class="goal-option">
+              <input type="checkbox" name="goals" value="song-library" id="song-library"/>
+              <label for="song-library" class="goal-label">
+                A personalized library of songs that match my skill level
+              </label>
+            </div>
+            <div class="goal-option">
+              <input type="checkbox" name="goals" value="gamified-lessons" id="gamified-lessons"/>
+              <label for="gamified-lessons" class="goal-label">
+                Gamified lessons & challenges
+              </label>
+            </div>
+            <div class="goal-option">
+              <input type="checkbox" name="goals" value="progress-tracking" id="progress-tracking"/>
+              <label for="progress-tracking" class="goal-label">
+                Progress tracking - So I can see how far I've come
+              </label>
+            </div>
+            <div class="goal-option">
+              <input type="checkbox" name="goals" value="sheet-music" id="sheet-music"/>
+              <label for="sheet-music" class="goal-label">
+                Just here for sheet music, I don't need lessons
+              </label>
+            </div>
+        </div>
+        <button class="continue-btn" onclick="nextStep()" disabled>Continue</button>
+      </div>
+
+      <div id="step5" class="step hidden">
+        <h2 class="question-title">Choose as many genres as you like:</h2>
+        <div class="music-options">
+            <div class="music-option">
+              <input type="checkbox" name="musicGenres" value="rock" id="rock"/>
+              <label for="rock" class="music-label">Rock</label>
+            </div>
+            <div class="music-option">
+              <input type="checkbox" name="musicGenres" value="pop" id="pop"/>
+              <label for="pop" class="music-label">Pop</label>
+            </div>
+            <div class="music-option">
+              <input type="checkbox" name="musicGenres" value="everything" id="everything"/>
+              <label for="everything" class="music-label">A Mix of Everything</label>
+            </div>
+        </div>
+        <button class="continue-btn" onclick="finishRegistration()">Finish</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function nextStep() {
+        const currentStepElement = document.getElementById(`step\${currentStep}`);
+        const nextStepElement = document.getElementById(`step\${currentStep + 1}`);
+
+        if (currentStep < totalSteps) {
+            currentStepElement.classList.add('hidden');
+            nextStepElement.classList.remove('hidden');
+            currentStep++;
+            updateProgressDots();
+        }
+    }
+
+    function updateProgressDots() {
+        const dots = document.querySelectorAll('.progress-dot');
+        dots.forEach(dot => {
+            const step = parseInt(dot.getAttribute('data-step'));
+            if (step === currentStep) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function finishRegistration() {
+        // Save data to local storage
+        const skillLevel = document.querySelector('input[name="skillLevel"]:checked').value;
+        const guitarType = document.querySelector('input[name="guitarType"]:checked').value;
+        const goals = Array.from(document.querySelectorAll('input[name="goals"]:checked')).map(cb => cb.value);
+        const musicGenres = Array.from(document.querySelectorAll('input[name="musicGenres"]:checked')).map(cb => cb.value);
+
+        localStorage.setItem('onboarding.skillLevel', skillLevel);
+        localStorage.setItem('onboarding.guitarType', guitarType);
+        localStorage.setItem('onboarding.goals', JSON.stringify(goals));
+        localStorage.setItem('onboarding.musicGenres', JSON.stringify(musicGenres));
+
+        window.location.href = 'avatar.html';
+    }
+
+    // Enable continue button when an option is selected
+    const steps = document.querySelectorAll('.step');
+    steps.forEach(step => {
+        const inputs = step.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+        const continueBtn = step.querySelector('.continue-btn');
+
+        if (inputs.length > 0 && continueBtn) {
+            continueBtn.disabled = true;
+            inputs.forEach(input => {
+                input.addEventListener('change', () => {
+                    let anyChecked = false;
+                    if (input.type === 'radio') {
+                        anyChecked = true;
+                    } else {
+                        anyChecked = Array.from(inputs).some(input => input.checked);
+                    }
+                    continueBtn.disabled = !anyChecked;
+                });
+            });
+        }
+    });
+
+  </script>
+</body>
+</html>

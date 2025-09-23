@@ -1,13 +1,20 @@
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import sessionmaker
 import os
-import psycopg2
 from dotenv import load_dotenv
 
 load_dotenv()
 
-db_url = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-print(f"Connecting to database: {db_url}")
+print(f"Connecting to database: {DATABASE_URL}")
 
-conn = psycopg2.connect(db_url)
-print("Connection successful!")
-conn.close()
+try:
+    engine = create_engine(DATABASE_URL)
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    db = SessionLocal()
+    db.execute(text("SELECT 1"))
+    print("Connection successful!")
+    db.close()
+except Exception as e:
+    print(f"An error occurred: {e}")
